@@ -2,7 +2,7 @@
 // Cloudflare's free plan caps a deploy at 20,000 files, so the lowest-traffic sections (see PROXIED in
 // scripts/build-cloudflare-pages.mjs) plus Netlify API calls (/.netlify/*) are fetched from Netlify.
 // Only paths listed in .cloudflare-pages/_routes.json reach this function; everything else is a free static file.
-// More specific routes (functions/shop/[slug].js) take priority.
+// More specific routes (functions/shop/[slug].js, functions/tickets/[slug].js) take priority.
 
 const ORIGIN = 'https://dealux.netlify.app';
 const ORIGIN_HOST = new URL(ORIGIN).host;

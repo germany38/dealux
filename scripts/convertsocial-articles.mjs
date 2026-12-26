@@ -6,7 +6,7 @@
 // Two brand sources are supported:
 //   1. BRANDS below — matched against the resolved cache by store domain, so the
 //      brand name has to appear in the shop's domain.
-//   2. data/convertsocial-brands*.json — explicit {brand, iri} pairs, for stores
+//   2. data/convertsocial-brands.json — explicit {brand, iri} pairs, for stores
 //      whose domain does not contain the brand name (e.g. "FLEXTAIL" on
 //      flextail.com, "Momcozy" on uk.momcozy.com).
 //
@@ -24,11 +24,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'convertsocial-links.json');
 const MANIFEST_FILE = path.join(ROOT, '.cache', 'convertsocial-articles.json');
-const BRAND_PAIR_FILES = [
-  path.join(ROOT, 'data', 'convertsocial-brands.json'),
-  path.join(ROOT, 'data', 'convertsocial-brands-new.json'),
-  path.join(ROOT, 'data', 'convertsocial-brands-batch3.json'),
-];
+const BRAND_PAIRS_FILE = path.join(ROOT, 'data', 'convertsocial-brands.json');
 const JOURNAL_DIR = path.join(ROOT, 'journal');
 const SITE = 'https://dealuxapp.com';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -128,47 +124,28 @@ function matchBrands(resolved) {
   return matches;
 }
 
-const INAPPROPRIATE_RE = /\b(?:adult|erotic|sexual|porn|dildo|lingerie|underwear|casino|gambling|betting|lottery|lotto|bingo|poker|jackpot|vape|vaping|tobacco|cigars?|hookah|shisha|nicotine|cannabis|marijuana|cbd|hemp|weed|kratom|firearm|guns?|ammunition|ammo|weapon|knives?|holster|blade|machete|sword|counterfeit|replica|escort|webcam|pharmaceutical|peptide|diagnostic|clinic|telehealth|steroids?|anabolic)\b|sex\s?(?:dolls?|toys?)|torso\s?dolls?|head\s?shop|smoke\s?shop|dispensary|clone\s+of\s+perfume|glp-?1|piercing/i;
-
+// Explicit {brand, iri} pairs from data/convertsocial-brands.json. A store's domain
+// does not always contain its brand name ("FLEXTAIL" on flextail.com, "Momcozy" on
+// uk.momcozy.com), so these are matched by exact destination URL instead of by domain.
 function matchBrandPairs(resolved) {
-  const matches = new Map();
-  const seenBrands = new Set();
-  const seenIris = new Set();
-  for (const file of BRAND_PAIR_FILES) {
-    let doc;
-    try {
-      doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-    } catch {
-      console.log(`SKIP ${path.relative(ROOT, file)}: unreadable (no explicit brand pairs)`);
+  const matches = new Map(); // brand -> { iri, deeplink }
+  let doc;
+  try {
+    doc = JSON.parse(fs.readFileSync(BRAND_PAIRS_FILE, 'utf8'));
+  } catch {
+    console.log(`SKIP ${path.relative(ROOT, BRAND_PAIRS_FILE)}: unreadable (no explicit brand pairs)`);
+    return matches;
+  }
+  for (const entry of doc.brands || []) {
+    const brand = String(entry?.brand || '').trim();
+    const iri = String(entry?.iri || '').replace(/\/$/, '');
+    if (!brand || !iri) continue;
+    const deeplink = resolved.get(iri);
+    if (!deeplink) {
+      console.log(`SKIP ${brand}: no resolved ConvertSocial deeplink in cache for ${iri}`);
       continue;
     }
-    const brands = Array.isArray(doc.brands) ? doc.brands : [];
-    if (doc.expectedCount !== undefined && brands.length !== doc.expectedCount) {
-      throw new Error(`${path.relative(ROOT, file)} contains ${brands.length} brands; expected ${doc.expectedCount}.`);
-    }
-    for (const entry of brands) {
-      const brand = String(entry?.brand || '').trim();
-      const iri = String(entry?.iri || '').replace(/\/$/, '');
-      if (!brand || !iri) continue;
-      const brandKey = norm(brand);
-      const iriKey = iri.toLowerCase();
-      if (seenBrands.has(brandKey) || seenIris.has(iriKey)) {
-        console.log(`SKIP ${brand}: duplicate brand or IRI in ConvertSocial brand files`);
-        continue;
-      }
-      seenBrands.add(brandKey);
-      seenIris.add(iriKey);
-      if (INAPPROPRIATE_RE.test(`${brand} ${iri}`) || /premium/i.test(brand)) {
-        console.log(`SKIP ${brand}: excluded by inappropriate-content filter`);
-        continue;
-      }
-      const deeplink = resolved.get(iri);
-      if (!deeplink) {
-        console.log(`SKIP ${brand}: no resolved ConvertSocial deeplink in cache for ${iri}`);
-        continue;
-      }
-      matches.set(brand, { iri, deeplink });
-    }
+    matches.set(brand, { iri, deeplink });
   }
   return matches;
 }
@@ -250,7 +227,7 @@ function page({ brand, iri, deeplink }) {
 <head>
 <!-- affiliate_source: convertsocial -->
 <meta name="affiliate-source" content="convertsocial">
-
+<meta name="monetag" content="9bc0a2d87c41c0dac408f78d380989a7">
 <meta name="google-adsense-account" content="ca-pub-5723887718258446">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -269,16 +246,16 @@ function page({ brand, iri, deeplink }) {
 <meta name="twitter:description" content="${escAttr(description)}">
 <script type="application/ld+json">${ld}</script>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
-<link rel="stylesheet" href="/assets/site.css?v=20261226c">
-<script src="/assets/app.js?v=20261226e" defer></script>
+<link rel="stylesheet" href="/assets/dealux.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261012b">
+<script src="/assets/app.js?v=20261012c" defer></script>
 </head>
 <body data-page="">
 <header class="site-header">
   <div class="wrap header-row">
     <a class="logo" href="/">DEALUX</a>
     <nav class="main-nav">
-      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a>
+      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a><a href="/tickets/">Tickets</a>
     </nav>
     <form class="header-search" action="/shop/" method="get" role="search">
       <input type="search" name="q" placeholder="Search 506k+ products" aria-label="Search products">
