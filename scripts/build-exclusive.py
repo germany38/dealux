@@ -50,7 +50,7 @@ def page(title, desc, canonical, body, extra_head=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
-
+<meta name="monetag" content="9bc0a2d87c41c0dac408f78d380989a7">
 <meta name="google-adsense-account" content="ca-pub-5723887718258446">
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer-when-downgrade" />
@@ -59,9 +59,9 @@ def page(title, desc, canonical, body, extra_head=""):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
-<link rel="stylesheet" href="/assets/site.css?v=20261226c">
-<script src="/assets/app.js?v=20261226e" defer></script>
+<link rel="stylesheet" href="/assets/dealux.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261011b">
+<script src="/assets/app.js?v=20261011b" defer></script>
 <link rel="stylesheet" href="/exclusive/exclusive.css">
 {extra_head}</head>
 <body data-page="exclusive">
@@ -69,7 +69,7 @@ def page(title, desc, canonical, body, extra_head=""):
   <div class="wrap header-row">
     <a class="logo" href="/">DEALUX</a>
     <nav class="main-nav">
-      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a>
+      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a><a href="/tickets/">Tickets</a>
     </nav>
     <form class="header-search" action="/exclusive/" method="get" role="search">
       <input type="search" name="q" placeholder="Search exclusive PDFs" aria-label="Search exclusive PDFs">

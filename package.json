@@ -3,11 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sitemaps": "node scripts/build-sitemaps.mjs",
     "convertsocial:check": "node scripts/convertsocial.mjs check",
     "convertsocial:resolve": "node scripts/convertsocial.mjs resolve",
     "convertsocial:journal": "node scripts/convertsocial.mjs journal --limit 100",
-    "convertsocial:discover": "node scripts/convertsocial-discover.mjs",
     "convertsocial:articles": "node scripts/convertsocial-articles.mjs",
     "convertsocial:lint": "node scripts/convertsocial-lint.mjs"
   }
