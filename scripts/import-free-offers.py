@@ -82,7 +82,7 @@ def head(lang, title, meta, canonical, ld):
 <link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
 <link rel="stylesheet" href="/assets/site.css?v=20261226a">
 <link rel="stylesheet" href="/assets/free-offers.css?v=20261205">
-<script src="/assets/app.js?v=20261226a" defer></script>
+<script src="/assets/app.js?v=20261226b" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>'''
 

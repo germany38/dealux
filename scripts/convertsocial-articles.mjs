@@ -248,7 +248,7 @@ function page({ brand, iri, deeplink }) {
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
 <link rel="stylesheet" href="/assets/site.css?v=20261226a">
-<script src="/assets/app.js?v=20261226a" defer></script>
+<script src="/assets/app.js?v=20261226b" defer></script>
 </head>
 <body data-page="">
 <header class="site-header">

@@ -61,7 +61,7 @@ def page(title, desc, canonical, body, extra_head=""):
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
 <link rel="stylesheet" href="/assets/site.css?v=20261226a">
-<script src="/assets/app.js?v=20261226a" defer></script>
+<script src="/assets/app.js?v=20261226b" defer></script>
 <link rel="stylesheet" href="/exclusive/exclusive.css">
 {extra_head}</head>
 <body data-page="exclusive">
