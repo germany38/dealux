@@ -51,62 +51,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
   else place();
 })();
-// Ad networks, staggered: each page view loads exactly ONE network, rotating in turn so a
-// visitor never sees Monetag, Adsterra and HilltopAds stacked on the same page.
-//   0 Monetag   – Vignette zone 12187754
-//   1 Adsterra  – popunder
-//   2 HilltopAds – unfoldedtrade.com ad tag
-// The in-page image units (Monetag In-Page Push, Adsterra native banner) were removed because
-// they served dating creatives; don't re-add them.
-// The turn is kept per visitor in localStorage (random start if storage is unavailable).
-// Add ?dxads=monetag|adsterra|hilltop to a URL to preview a specific network.
-(function () {
-  if (window.__dxAds) return;
-  window.__dxAds = true;
-  var NETWORKS = ['monetag', 'adsterra', 'hilltop'];
-  var pick = -1;
-  var forced = (location.search.match(/[?&]dxads=(\w+)/) || [])[1];
-  if (forced) pick = NETWORKS.indexOf(forced);
-  if (pick < 0) {
-    try {
-      var n = parseInt(localStorage.getItem('dx_ad_turn'), 10);
-      if (isNaN(n)) n = Math.floor(Math.random() * NETWORKS.length);
-      pick = n % NETWORKS.length;
-      localStorage.setItem('dx_ad_turn', String((pick + 1) % NETWORKS.length));
-    } catch (e) {
-      pick = Math.floor(Math.random() * NETWORKS.length);
-    }
-  }
-  window.__dxAdNetwork = NETWORKS[pick];
-  function load(src, attrs) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    for (var k in attrs) s.setAttribute(k, attrs[k]);
-    [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
-    return s;
-  }
-  function monetag() {
-    load('https://n6wxm.com/vignette.min.js', { 'data-zone': '12187754' });
-  }
-  function adsterra() {
-    load('https://bauval.org/14/5e5de126617e996b572d87f0b61836a4', { 'data-cfasync': 'false' });
-  }
-  function hilltop() {
-    // HilltopAds tag, as supplied by HilltopAds.
-    (function(qcrbg){
-    var d = document,
-        s = d.createElement('script'),
-        l = d.currentScript || d.scripts[d.scripts.length - 1];
-    s.settings = qcrbg || {};
-    s.src = "\/\/unfoldedtrade.com\/bJXXV.sJdCGvl\/0tYIWBcm\/Ie\/mn9mu\/ZBUplQkSP\/TkcJ1\/O\/THYf3pNsDOEWtLNQz\/U\/5rN\/j\/cH0iNqQ_";
-    s.async = true;
-    s.referrerPolicy = 'no-referrer-when-downgrade';
-    if (l && l.parentNode) l.parentNode.insertBefore(s, l); else document.head.appendChild(s);
-    })({});
-  }
-  [monetag, adsterra, hilltop][pick]();
-})();
 
 // Google Analytics (gtag.js). Loaded from the shared script so every page is measured.
 // Initialisation is guarded (once per page) and deferred until speculative
@@ -231,88 +175,6 @@ pintrk('page');
     pinTrack('checkout', data);
   });
 
-  // ---- Partner logos: compact strip under the header on every page, plus
-  // a larger block on the homepage. Each logo sits in its own tile so
-  // neighbouring links can't be mis-clicked. ----
-  var PARTNERS = [
-    [['ItaliaRail', 'https://ujhjj.com/c/ca326rdm5vc0d22003ddef1cea9751/', 'italiarail.svg'],
-     ['Vagamo', 'https://rthsu.com/c/0lyhuakd0ec0d22003dd6ac117ee14/', 'vagamo.svg'],
-     ['Answear Ukraine', 'https://hxbok.com/c/h29o15jdr6c0d22003dda76d99edd2/', 'answear.svg'],
-     ['Touch Ukraine', 'https://wbbsv.com/c/ynys1f2mjpc0d22003dd0e81904d8b/', 'touch.svg'],
-     ['Intertop Ukraine', 'https://dkfrh.com/c/aaj1enr23tc0d22003ddb9f189b651/', 'intertop.svg'],
-     ['Repjegy Hungary', 'https://zallj.com/c/o5xydq5rnpc0d22003dd3fe229b7dc/', 'repjegy.svg']],
-    [['Whirlpool Mexico', 'https://rzekl.com/c/hkjqq2fi8qc0d22003dd82ed2bb6aa/', 'whirlpool.svg'],
-     ['Budinok Igrashok', 'https://gndrz.com/c/1xuxd52d9oc0d22003dd2165fe5e9d/', 'budinok-igrashok.svg'],
-     ['Redmagic', 'https://yyczo.com/c/qmttmvxh1uc0d22003dd56637026d8/', 'redmagic.svg'],
-     ['Eurowings', 'https://codeaven.com/c/zrwntqeht4c0d22003dd3cffcf918a/', 'eurowings.svg'],
-     ['Alibaba', 'https://rzekl.com/c/pm1aev55clc0d22003dd219aa26f6f/', 'alibaba.png'],
-     ['Square', 'https://rcpsj.com/c/xmbwxznk57c0d22003ddc1c4731730/', 'square.svg']],
-    [['Notta AI', 'https://ypetp.com/c/7gbdp8tyguc0d22003ddf50bb56640/', 'notta.svg'],
-     ['Kicks Crew', 'https://dkfrh.com/c/mecn64hou7c0d22003dd1910db6aa6/', 'kickscrew.svg'],
-     ['Geekbuying', 'https://bywiola.com/c/78tuvzaw8kc0d22003dd0267b86f6e/', 'geekbuying.svg'],
-     ['Shopee Mexico', 'https://zallj.com/c/qy94wfbelwc0d22003dd6e79f7c2cd/', 'shopee.svg'],
-     ['Italo Jewelry', 'https://ad.admitad.com/c/l926tcw2smc0d22003dd87e51e1a66/', 'italo-jewelry.png'],
-     ['iCases Ukraine', 'https://ypetp.com/c/wqd2fqy91hc0d22003dd58f5722f30/', 'icases.svg']],
-    [['Sunsky', 'https://dorinebeaumont.com/c/7npkd4cs1ic0d22003dd869a299fda/', 'sunsky.png'],
-     ['DocHub', 'https://lsuix.com/c/fsbaa03yh2c0d22003dd6dd72211ce/', 'dochub.svg'],
-     ['PriceTravel MX', 'https://ogsib.com/c/z4cgp2zr4dc0d22003dd309f617b02/', 'pricetravel.svg'],
-     ['Samsonite MX', 'https://xmknb.com/c/cj6zaw6m9pc0d22003dda68f2598b9/', 'samsonite.svg'],
-     ['TravelKing PL', 'https://vxrlm.com/c/dquwu4q32hc0d22003dd7eaf385c59/', 'travelking.svg'],
-     ['ChicMe', 'https://rzekl.com/c/gf807z8tarc0d22003dd312b8f391a/', 'chicme.png']],
-    [['TTGO E-bike', 'https://dkfrh.com/c/nz4081dh12c0d22003ddd0a9902774/', 'ttgo.svg'],
-     ['HyperHost', 'https://rcpsj.com/c/4y24lnxl7fc0d22003dd7f67b8171e/', 'hyperhost.svg'],
-     ['Govee', 'https://rthsu.com/c/yzzx0gmxy0c0d22003dd3791d3d079/', 'govee.png'],
-     ['Hidemyname VPN', 'https://codeaven.com/c/d6ig17yj38c0d22003ddcfba9fca8a/', 'hidemyname.svg'],
-     ['DelSol Woolworth MX', 'https://rthsu.com/c/d59il9migtc0d22003dd20bedc2379/', 'delsol-woolworth.svg'],
-     ['Nubia', 'https://ziejy.com/c/lh3bbik9lyc0d22003dde62ca5e32f/', 'nubia.svg']],
-    [['NordPass', 'https://rkdro.com/c/mx19yq7dtcc0d22003dd410fff306a/', 'nordpass.svg'],
-     ['Vegas.com', 'https://naiawork.com/c/7z8rbci6j9c0d22003dd2a35947101/', 'vegas.svg'],
-     ['Homestyler', 'https://cafxq.com/c/swlngq9rrzc0d22003dd28a65238d7/', 'homestyler.svg'],
-     ['TurboVPN', 'https://grfpr.com/c/exe221unkpc0d22003ddddf84d4c0b/', 'turbovpn.png'],
-     ['StyleWe', 'https://codeaven.com/c/r9ybpohdxoc0d22003dd806f4427c0/', 'stylewe.svg'],
-     ['ExpressVPN', 'https://ziejy.com/c/4raik6r0sqc0d22003dd954d043f6e/', 'expressvpn.svg']],
-    [['JustFashionNow', 'https://rzekl.com/c/kmcoj56juvc0d22003dd608cdf386b/', 'justfashionnow.png'],
-     ['Ticombo', 'https://zmgig.com/c/hn23xca4o8c0d22003ddbcf92d8d7a/', 'ticombo.svg'],
-     ['NAGA', 'https://cafxq.com/c/xeokmvvyj1c0d22003dd95dffe8bc5/', 'naga.svg'],
-     ['Noracora', 'https://qwpeg.com/c/of8pqgktr2c0d22003ddc8dbeb8f0d/', 'noracora.png'],
-     ['Gshopper', 'https://bywiola.com/c/nx2yncwth6c0d22003ddd497214fca/', 'gshopper.svg']],
-    [['ASAP Tickets', 'https://yknhc.com/c/lv8vbf9a4ec0d22003ddf5f67e30af/', 'asaptickets.svg'],
-     ['Fiverr', 'https://twnfz.com/c/oqcmadzidpc0d22003ddacbbb3152e/', 'fiverr.svg'],
-     ['italki', 'https://xcdus.com/c/cp8w1bohgmc0d22003dd0dfa1a7923/', 'italki.svg'],
-     ['Wondershare', 'https://kjuzv.com/c/8u3trxihmwc0d22003ddef655e4ac9/', 'wondershare.svg'],
-     ['Cheapvuelos', 'https://yknhc.com/c/cmazc4pm8oc0d22003ddce5f810ebf/', 'cheapvuelos.svg'],
-     ['Tiqets', 'https://ad.admitad.com/c/rq0x895xioc0d22003dd0a1126e84f/', 'tiqets.svg']],
-    [['Multilogin', 'https://kpwfp.com/c/jcy22p74gec0d22003dd40e692d5b7/', 'multilogin.svg'],
-     ['Spartoo', 'https://tsygg.com/c/hhw513jc2uc0d22003dd266cbebcee/', 'spartoo.svg'],
-     ['HoraCredit', 'https://rzekl.com/c/hnimhgl6y7c0d22003dd527fa9a677/', 'horacredit.svg'],
-     ['PureVPN', 'https://plrvq.com/c/ayvzzawv40c0d22003dddd63dd688c/', 'purevpn.svg'],
-     ['Corsair', 'https://ntzgd.com/c/hpl2levo9fc0d22003dd45cfa0a3aa/', 'corsair.svg'],
-     ['Thordata', 'https://heqgr.com/c/io8l389mo3c0d22003ddfe5733b304/', 'thordata.svg']],
-    [['Qustodio', 'https://zejcl.com/c/zgsaevrb3ac0d22003dd2411861ed1/', 'qustodio.svg'],
-     ['Camp David', 'https://xqjeo.com/c/t39rzrme55c0d22003dd5474323be3/', 'camp-david.svg'],
-     ['ZenHotels', 'https://qwpeg.com/c/qpi6kwbvr0c0d22003dd2f6f9b0ac2/', 'zenhotels.svg'],
-     ['Skylux Travel', 'https://bednari.com/c/xe662ka26wc0d22003dd7fc733cd6a/', 'skylux.svg'],
-     ['Vodafone CZ', 'https://flcoz.com/c/7v9ajpmwz2c0d22003dd14b1736132/', 'vodafone.svg'],
-     ['PDFFiller', 'https://bednari.com/c/ml1y8ck0k7c0d22003ddab072b2ee3/', 'pdffiller.svg'],
-     ['Chicco', 'https://dorinebeaumont.com/c/407f9c2a7ac0d22003dd1fffad291b/', 'chicco.svg']]
-  ];
-  // Displayed in rows of 12; extras start their own row.
-  var ALL_PARTNERS = [].concat.apply([], PARTNERS), PARTNER_ROWS = [];
-  for (var pi = 0; pi < ALL_PARTNERS.length; pi += 12) PARTNER_ROWS.push(ALL_PARTNERS.slice(pi, pi + 12));
-  function partnerRows() {
-    return PARTNER_ROWS.filter(function (row) { return row.length; }).map(function (row) {
-      return '<div class="partner-row">' + row.map(function (p) {
-        return '<a class="partner-tile" href="' + esc(p[1]) + '" target="_blank" rel="sponsored noopener" title="' + esc(p[0]) + '">' +
-          '<img src="/assets/partners/' + p[2] + '" alt="' + esc(p[0]) + '" loading="lazy" decoding="async"></a>';
-      }).join('') + '</div>';
-    }).join('');
-  }
-  var siteHeader = $('.site-header');
-  var strip = '<nav class="partner-strip" aria-label="Partner deals"><div class="wrap">' + partnerRows() + '</div></nav>';
-  if (siteHeader) siteHeader.insertAdjacentHTML('afterend', strip);
-  else document.body.insertAdjacentHTML('afterbegin', strip);
-  $$('[data-partner-logos]').forEach(function (el) { el.innerHTML = partnerRows(); });
-
   // ---- Shared incremental result rendering ----
   function paginate(items, render, container, more, count, label, size, initial) {
     var shown = 0, step = initial || size;
@@ -394,8 +256,20 @@ pintrk('page');
       throw error;
     }));
   }
+  // The catalogue list is too large for a single file on Cloudflare (25 MiB per asset),
+  // so it is published as shards with a manifest. The manifest is read first; when it is
+  // missing the single file is used.
+  function loadProductIndex() {
+    return fetch('/data/products-shards.json').then(function (r) {
+      if (!r.ok) throw new Error('No product-list manifest');
+      return r.json();
+    }).then(function (m) {
+      return Promise.all((m.shards || []).map(function (s) { return readProductList('/data/' + s); }));
+    }).then(function (lists) { return [].concat.apply([], lists); })
+      .catch(function () { return readProductList('/data/products.txt'); });
+  }
   function loadProducts() {
-    productsPromise = productsPromise || Promise.all([loadAwinProducts(), readProductList('/data/products.txt')]).then(function (lists) {
+    productsPromise = productsPromise || Promise.all([loadAwinProducts(), loadProductIndex()]).then(function (lists) {
       return Array.from(new Set(lists[0].concat(lists[1])));
     }).catch(function (error) { productsPromise = null; throw error; });
     return productsPromise;
@@ -607,12 +481,12 @@ pintrk('page');
   }
 })();
 
-// ---- Share bar on every detail page (deal, shop item, exclusive, article, job, ticket) ----
+// ---- Share bar on every detail page (deal, shop item, exclusive, article, job) ----
 (function () {
   'use strict';
   var h1 = document.querySelector('main h1, h1');
   var depth = location.pathname.split('/').filter(Boolean).length;
-  if (!h1 || depth < 2 && !/^\/(tickets|entradas)/.test(location.pathname)) return;
+  if (!h1 || depth < 2) return;
   var u = encodeURIComponent(location.href), t = encodeURIComponent(document.title);
   var img = document.querySelector('meta[property="og:image"]');
   var m = encodeURIComponent(img ? img.content : '');
@@ -773,13 +647,12 @@ pintrk('page');
 })();
 
 // Partner row: three compact sponsor boxes (AWIN, Gumroad, Takefluence)
-// shown on every page as a static (in-flow, non-floating) row directly below the white
-// partner-logo strip, so they're on screen as the page opens. Each whole box is one link; the
-// longer description is kept as its hover tooltip to keep the row short. The Monetag box was
-// replaced by the Monarch Money sidebar card injected further down. The
-// Bulent Labs QA product row stays above the footer on Journal, Shop, Tutoring and Tickets pages.
+// shown on every page as a static (in-flow, non-floating) row directly below the
+// site header, so they're on screen as the page opens. Each whole box is one link; the
+// longer description is kept as its hover tooltip to keep the row short.
+// The Bulent Labs QA product row stays above the footer on Journal, Shop and Tutoring pages.
 (function () {
-  var m = location.pathname.match(/^\/(jobs|journal|shop|tickets|tutors)(\/|$)/);
+  var m = location.pathname.match(/^\/(jobs|journal|shop|tutors)(\/|$)/);
   var withQA = !!m && m[1] !== 'jobs';
   var QA = [
     ['yhsmbr', 'PawShop QA – Bug Hunting Practice Platform'],
@@ -841,19 +714,17 @@ pintrk('page');
         }).join('') + '</div>';
       parent.insertBefore(qa, footer || null);
     }
-    var strip = document.querySelector('.partner-strip');
-    if (strip) strip.parentNode.insertBefore(rail, strip.nextSibling);
-    else parent.insertBefore(rail, footer || null);
+    parent.insertBefore(rail, footer || null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
 
 // Top-converting offers: 3–5 cards, shuffled on every page view, in the sidebar of Shop
-// (incl. tutors), Journal article and Tickets pages. Free trials and $0 sign-ups first.
+// (incl. tutors) and Journal article pages. Free trials and $0 sign-ups first.
 (function () {
   var p = location.pathname;
-  if (!/^\/(shop|tickets|tutors)(\/|$)/.test(p) && !/^\/journal\/[^\/]+/.test(p)) return;
+  if (!/^\/(shop|tutors)(\/|$)/.test(p) && !/^\/journal\/[^\/]+/.test(p)) return;
   var OFFERS = [
     ['Amazon Prime · 30-day free trial', 'Try Prime free for 30 days', 'Fast free delivery, Prime Video, Prime Music and member deals. Cancel anytime.', 'https://link.amazon/B06mOwNMn', 'Start free trial →'],
     ['Audible · Free trial', 'Your first audiobook is on us', 'Start an Audible free trial and listen to bestsellers, podcasts and Originals.', 'https://link.amazon/A0dWMpD9R', 'Try Audible free →'],
@@ -916,13 +787,13 @@ pintrk('page');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 // Amazon partner rail (tag smlux6738210a-20): Amazon card on every page, plus an Audible free-trial
-// card on Journal, Shop (including tutor listings) and Tickets pages. Placed in the static left sidebar.
+// card on Journal and Shop (including tutor listings). Placed in the static left sidebar.
 (function () {
   var AMZ = 'https://www.amazon.com?&linkCode=ll2&tag=smlux6738210a-20&linkId=fc2c1dc089167358f0bceafba1fb78d7&language=en_US&ref_=as_li_ss_tl';
   var AUD = 'https://www.amazon.com/hz/audible/arya/mlp?_encoding=UTF8&purchaseType=STANDARD_MTRIAL&SHOPPING_PORTAL_MODE=AUGMENTED&linkCode=ll2&tag=smlux6738210a-20&linkId=e8094007a5ab2170b3d3253482a29fd2&language=en_US&ref_=as_li_ss_tl';
   function mount() {
     if (document.getElementById('dx-amz-side')) return;
-    var audible = /^\/(journal|shop|tickets|tutors)(\/|$)/.test(location.pathname);
+    var audible = /^\/(journal|shop|tutors)(\/|$)/.test(location.pathname);
     var box = document.createElement('aside');
     box.id = 'dx-amz-side';
     box.setAttribute('aria-label', 'Sponsored: Amazon');
@@ -1126,7 +997,7 @@ pintrk('page');
     box.className = 'dx-appsumo-side dx-appsumo-site';
     box.setAttribute('aria-label', 'AppSumo creator program');
     box.appendChild(card);
-    var anchor = document.querySelector('.partner-strip');
+    var anchor = document.querySelector('.site-header');
     if (anchor) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
@@ -1138,7 +1009,7 @@ pintrk('page');
 // (Awin advertiser 129261, publisher 2893129). It is injected from this shared script so it
 // appears on every page that loads app.js without editing thousands of HTML files. It pins to
 // the top of the site-wide right sidebar, falling back to the page's own sidebar, or, where a
-// page has none, to a self-contained block just below the partner-logo strip.
+// page has none, to a self-contained block just below the site header.
 (function () {
   'use strict';
 
@@ -1193,7 +1064,7 @@ pintrk('page');
     box.className = 'dx-herowars-side';
     box.setAttribute('aria-label', 'Hero Wars free online game');
     box.appendChild(card);
-    var anchor = document.querySelector('.partner-strip');
+    var anchor = document.querySelector('.site-header');
     if (anchor) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
@@ -1249,7 +1120,7 @@ pintrk('page');
     var box = document.createElement('aside');
     box.className = 'dx-storeclaw-side';
     box.appendChild(card);
-    var anchor = document.querySelector('.partner-strip');
+    var anchor = document.querySelector('.site-header');
     if (anchor) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
@@ -1330,7 +1201,7 @@ pintrk('page');
     box.className = 'wrap dx-requested-offers';
     box.setAttribute('aria-label', 'Sponsored free trial offers');
     pending.forEach(function (offer) { box.appendChild(makeCard(offer)); });
-    var anchor = document.querySelector('.partner-strip');
+    var anchor = document.querySelector('.site-header');
     if (anchor) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }

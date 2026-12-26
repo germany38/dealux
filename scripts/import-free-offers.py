@@ -54,7 +54,7 @@ CATEGORY_ORDER = [
 NAV = ('<a href="/free-offers/">Free Offers</a><a href="/shop/">Shop</a>'
        '<a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a>'
        '<a href="/brands/">Brands</a><a href="/journal/">Journal</a>'
-       '<a href="/jobs/">Jobs</a><a href="/tickets/">Tickets</a>')
+       '<a href="/jobs/">Jobs</a>')
 
 e = lambda s: html.escape(s or '', quote=True)
 
@@ -80,9 +80,9 @@ def head(lang, title, meta, canonical, ld):
 <meta name="twitter:description" content="{e(meta)}">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
-<link rel="stylesheet" href="/assets/site.css?v=20261226b">
+<link rel="stylesheet" href="/assets/site.css?v=20261226c">
 <link rel="stylesheet" href="/assets/free-offers.css?v=20261205">
-<script src="/assets/app.js?v=20261226c" defer></script>
+<script src="/assets/app.js?v=20261226e" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>'''
 
