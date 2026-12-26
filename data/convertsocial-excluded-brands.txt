@@ -1,0 +1,75 @@
+# Brands reviewed in the ConvertSocial merchant catalogue and left out of the
+# ConvertSocial-only Journal batch.
+#
+# Format: brand name or store domain, optionally followed by a "# reason".
+# The discovery script (scripts/convertsocial-discover.mjs) drops every entry
+# listed here before it selects brands for the batch.
+
+# Adult, gambling, nicotine and prescription medicine
+sexshop112.pl            # adult shop
+theweedzard.com         # cannabis products
+bildelaronline24.se     # adult DVD store
+kiiroo.com              # interactive sex toys
+bluebella.com           # lingerie and underwear
+loberon.fr              # lingerie and underwear
+guenther.de             # lottery
+canadianinsulin.com     # prescription medicine
+
+# Travel, accommodation and transport bookings rather than a shop
+h10hotels.com           # hotel booking
+dorint.com              # hotel booking
+radissonhotels.com      # hotel booking
+azulixtapa.com          # hotel booking
+tridenthotels.com       # hotel booking
+constancehotels.com     # hotel booking
+ambassadorcruiseline.com # cruise booking
+costacruceros.es        # cruise booking
+beaches.co.uk           # resort booking
+edenviaggi.it           # travel agency
+hometogo.de             # holiday rental booking
+araucariajet.co.uk      # online casino
+uniplaces.com           # accommodation booking
+cheapoair.com           # flight booking
+blablacar.fr            # car sharing platform
+edreams.it              # flight booking
+flixbus.de              # bus ticket booking
+intui.travel            # airport transfer booking
+alpitour.it             # travel package booking
+xcaret.com              # theme park tickets
+
+# Banking, finance and other services
+eurosender.com          # money transfer
+hyperjar.com            # money management app
+qonto.com               # business banking
+bbva.es                 # banking
+estateguru.co           # real estate service
+kautionskasse.de        # deposit escrow
+riacurrencyexchange.es  # currency exchange
+lebara.co.uk            # prepaid mobile top-ups
+lebara.ch               # prepaid mobile top-ups
+parcelabc.com           # parcel forwarding
+cofidis.fr               # consumer credit and loans
+sky.it                  # broadband, mobile and TV provider
+dkb.de                  # railway ticket booking
+wb-fernstudium.de       # online degree courses
+sgd.de                  # online degree courses
+hs-fresenius.de         # online degree courses
+
+# Digital products, subscriptions and software
+readly.com              # magazine subscription
+babbel.com              # language learning subscription
+pixlr.com               # photo editing software
+cjs-cdkeys.com          # software keys
+mediawavestore.com      # digital media downloads
+1ink.com                # printing service
+startselect.com         # gaming gift cards
+loxuno.com              # SEO software
+fastweb.it              # internet provider
+yuneyoga.com            # online yoga course
+sci-mx.co.uk            # laboratory equipment supplier
+box.com                # cloud content management software
+comspot.de             # store could not be verified
+microbionic.de         # store could not be verified
+eleonto.com            # store could not be verified
+ibs.it                  # store could not be verified
+willie.be               # store could not be verified

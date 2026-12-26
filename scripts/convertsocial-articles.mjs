@@ -27,6 +27,7 @@ const MANIFEST_FILE = path.join(ROOT, '.cache', 'convertsocial-articles.json');
 const BRAND_PAIR_FILES = [
   path.join(ROOT, 'data', 'convertsocial-brands.json'),
   path.join(ROOT, 'data', 'convertsocial-brands-new.json'),
+  path.join(ROOT, 'data', 'convertsocial-brands-batch3.json'),
 ];
 const JOURNAL_DIR = path.join(ROOT, 'journal');
 const SITE = 'https://dealuxapp.com';
