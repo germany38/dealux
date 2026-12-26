@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /exclusive-files/
-# Search-result URLs are an endless crawl space; product, brand and ticket pages are linked directly.
+# Search-result URLs are an endless crawl space; product and brand pages are linked directly.
 Disallow: /*?q=
 Disallow: /*&q=
 # Source code, build scripts and raw data dumps are not pages.

@@ -2,12 +2,6 @@
   publish = "."
   command = ""
 
-# Old /tickets/<event-slug-id> URLs render through the static event page.
-[[redirects]]
-  from = "/tickets/*"
-  to = "/tickets/show/index.html"
-  status = 200
-
 # The Digistore24 storefront and products were retired with the account.
 [[redirects]]
   from = "/shop/digistore24*"

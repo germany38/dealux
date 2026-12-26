@@ -82,10 +82,13 @@ function productSlugs() {
 function dirUrls(section) {
   const full = path.join(ROOT, section);
   if (!fs.existsSync(full)) return [];
-  return fs.readdirSync(full)
-    .filter((name) => fs.existsSync(path.join(full, name, 'index.html')))
-    .sort()
-    .map((name) => `/${section}/${encodeURIComponent(name)}/`);
+  const urls = [];
+  // The section's own landing page, when the section has one.
+  if (fs.existsSync(path.join(full, 'index.html'))) urls.push(`/${section}/`);
+  for (const name of fs.readdirSync(full)) {
+    if (fs.existsSync(path.join(full, name, 'index.html'))) urls.push(`/${section}/${encodeURIComponent(name)}/`);
+  }
+  return urls.sort();
 }
 
 const urlsetHeader = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
@@ -125,7 +128,7 @@ for (const [section, name] of [
 
 // Hand-maintained sitemaps that stay as they are.
 const kept = ['sitemap-pages.xml', 'sitemap-deals.xml', 'sitemap-deals-awin-1.xml', 'sitemap-deals-awin-2.xml',
-  'sitemap-exclusive.xml', 'sitemap-free-offers.xml', 'sitemap-entradas.xml', 'sitemap-videos.xml', 'sitemap-tickets-1.xml']
+  'sitemap-exclusive.xml', 'sitemap-free-offers.xml', 'sitemap-videos.xml']
   .filter((f) => fs.existsSync(path.join(ROOT, f)));
 
 // Remove the superseded duplicates so they stop being crawled.
