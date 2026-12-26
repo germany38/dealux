@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "batch": "convertsocial-merchants-2026-12-26",
+  "expectedCount": 100,
+  "affiliateSource": "convertsocial",
+  "source": "convertsocial merchants catalogue (GET /v1/public/merchants)",
+  "brands": [
+    {
+      "brand": "Kinguin",
+      "iri": "https://kinguin.net/"
+    },
+    {
+      "brand": "Office Monster",
+      "iri": "https://officemonster.co.uk/"
+    },
+    {
+      "brand": "Easyskinz",
+      "iri": "https://easyskinz.com/"
+    },
+    {
+      "brand": "Buybestgear",
+      "iri": "https://buybestgear.com/"
+    },
+    {
+      "brand": "Shake Over",
+      "iri": "https://shakeover.com/"
+    },
+    {
+      "brand": "Reifendirekt",
+      "iri": "https://reifendirekt.at/"
+    },
+    {
+      "brand": "Sizeofficial",
+      "iri": "https://sizeofficial.fr/"
+    },
+    {
+      "brand": "Relax The Back",
+      "iri": "https://relaxtheback.com/"
+    },
+    {
+      "brand": "Wittchen",
+      "iri": "https://wittchen.com/"
+    },
+    {
+      "brand": "Uhr&Uhr",
+      "iri": "https://uhrunduhr.de/"
+    },
+    {
+      "brand": "Hive",
+      "iri": "https://hive.co.uk/"
+    },
+    {
+      "brand": "Milanoo",
+      "iri": "https://milanoo.com/"
+    },
+    {
+      "brand": "Furniture Fashion",
+      "iri": "https://furnitureinfashion.net/"
+    },
+    {
+      "brand": "Donner",
+      "iri": "https://de.donnermusic.com/"
+    },
+    {
+      "brand": "Flexispot",
+      "iri": "https://flexispot.fr/"
+    },
+    {
+      "brand": "Bebe Boutik",
+      "iri": "https://bebeboutik-prive.fr/"
+    },
+    {
+      "brand": "Vive",
+      "iri": "https://vive.com/"
+    },
+    {
+      "brand": "Myspirits",
+      "iri": "https://myspirits.eu/"
+    },
+    {
+      "brand": "Aosom",
+      "iri": "https://aosom.co.uk/"
+    },
+    {
+      "brand": "Fera",
+      "iri": "https://fera.pl/"
+    },
+    {
+      "brand": "Oilily World Familyblend",
+      "iri": "https://de.oilily.com/"
+    },
+    {
+      "brand": "Tamaris",
+      "iri": "https://tamaris.com/"
+    },
+    {
+      "brand": "Hexclad",
+      "iri": "https://hexclad.co.uk/"
+    },
+    {
+      "brand": "Shokz",
+      "iri": "https://de.shokz.com/"
+    },
+    {
+      "brand": "C W Sellors",
+      "iri": "https://cwsellors.co.uk/"
+    },
+    {
+      "brand": "Farmacia Soccavo",
+      "iri": "https://farmaciasoccavo.it/"
+    },
+    {
+      "brand": "Yoekfashion",
+      "iri": "https://yoekfashion.de/"
+    },
+    {
+      "brand": "Animigo",
+      "iri": "https://animigo.eu/"
+    },
+    {
+      "brand": "Pkwteile",
+      "iri": "https://pkwteile.at/"
+    },
+    {
+      "brand": "Miinto",
+      "iri": "https://miinto.dk/"
+    },
+    {
+      "brand": "Bajabikes",
+      "iri": "https://bajabikes.eu/"
+    },
+    {
+      "brand": "Stroili",
+      "iri": "https://stroilioro.com/"
+    },
+    {
+      "brand": "Vistaexpert",
+      "iri": "https://vistaexpert.it/"
+    },
+    {
+      "brand": "Ethical Superstore",
+      "iri": "https://ethicalsuperstore.com/"
+    },
+    {
+      "brand": "Boohoo",
+      "iri": "https://es.boohoo.com/"
+    },
+    {
+      "brand": "Mobros Beard Products",
+      "iri": "https://mobros.co.uk/"
+    },
+    {
+      "brand": "Vidaxl",
+      "iri": "https://vidaxl.pt/"
+    },
+    {
+      "brand": "Arsenal Direct",
+      "iri": "https://arsenaldirect.arsenal.com/"
+    },
+    {
+      "brand": "Otticanet",
+      "iri": "https://otticanet.it/"
+    },
+    {
+      "brand": "Robinsonpetshop",
+      "iri": "https://robinsonpetshop.it/"
+    },
+    {
+      "brand": "Sweatband",
+      "iri": "https://sweatband.com/"
+    },
+    {
+      "brand": "Serenata Flowers",
+      "iri": "https://serenataflowers.com/"
+    },
+    {
+      "brand": "Craghoppers",
+      "iri": "https://craghoppers.com/"
+    },
+    {
+      "brand": "Esn",
+      "iri": "https://esn.com/"
+    },
+    {
+      "brand": "Werder Bremen Fanshop",
+      "iri": "https://werder.de/"
+    },
+    {
+      "brand": "Regatta",
+      "iri": "https://regatta.com/"
+    },
+    {
+      "brand": "Tvc Mall And Canada",
+      "iri": "https://tvcmall.com/"
+    },
+    {
+      "brand": "Recambioscoches",
+      "iri": "https://recambioscoches.es/"
+    },
+    {
+      "brand": "Sportstech",
+      "iri": "https://sportstech.at/"
+    },
+    {
+      "brand": "Wuka",
+      "iri": "https://wuka.co.uk/"
+    },
+    {
+      "brand": "Konesso",
+      "iri": "https://konesso.pl/"
+    },
+    {
+      "brand": "Miss Patina",
+      "iri": "https://misspatina.com/"
+    },
+    {
+      "brand": "Altra Running",
+      "iri": "https://eu.altrarunning.com/"
+    },
+    {
+      "brand": "Magsdirect",
+      "iri": "https://magsdirect.co.uk/"
+    },
+    {
+      "brand": "Turnbull And Asser",
+      "iri": "https://turnbullandasser.com/"
+    },
+    {
+      "brand": "Marks And Spencer",
+      "iri": "https://marksandspencer.in/"
+    },
+    {
+      "brand": "Dekoria",
+      "iri": "https://dekoria.pl/"
+    },
+    {
+      "brand": "Afb",
+      "iri": "https://afbshop.de/"
+    },
+    {
+      "brand": "Autonvaraosat24",
+      "iri": "https://autonvaraosat24.fi/"
+    },
+    {
+      "brand": "Sneakids",
+      "iri": "https://sneakids.fr/"
+    },
+    {
+      "brand": "Easylife Limited",
+      "iri": "https://easylife.co.uk/"
+    },
+    {
+      "brand": "Sunber Hair",
+      "iri": "https://sunberhair.com/"
+    },
+    {
+      "brand": "Christophe Robin",
+      "iri": "https://christopherobin.fr/"
+    },
+    {
+      "brand": "Sundek",
+      "iri": "https://sundek.it/"
+    },
+    {
+      "brand": "Hoedshop",
+      "iri": "https://hoedshop.nl/"
+    },
+    {
+      "brand": "Manuka Doctor",
+      "iri": "https://manukadoctor.co.uk/"
+    },
+    {
+      "brand": "Boite Rose",
+      "iri": "https://laboiterose.fr/"
+    },
+    {
+      "brand": "Wawwa",
+      "iri": "https://wawwaclothing.com/"
+    },
+    {
+      "brand": "Farmacia Angulo",
+      "iri": "https://nutricionyfarmacia.com/"
+    },
+    {
+      "brand": "Farmacia Reale Firenze",
+      "iri": "https://farmaciarealefirenze.com/"
+    },
+    {
+      "brand": "Dmoose",
+      "iri": "https://dmoose.com/"
+    },
+    {
+      "brand": "Sembo",
+      "iri": "https://sembo.co.uk/"
+    },
+    {
+      "brand": "Thefolly",
+      "iri": "https://thefolly.it/"
+    },
+    {
+      "brand": "Beautynstyle 1",
+      "iri": "https://beautynstyle.co.uk/"
+    },
+    {
+      "brand": "Iplace",
+      "iri": "https://iplace.com.br/"
+    },
+    {
+      "brand": "Pixartprinting",
+      "iri": "https://pixartprinting.co.uk/"
+    },
+    {
+      "brand": "Fasterprint",
+      "iri": "https://fasterprint.com/"
+    },
+    {
+      "brand": "Edited",
+      "iri": "https://edited.de/"
+    },
+    {
+      "brand": "Bungalow Net",
+      "iri": "https://bungalow.net/"
+    },
+    {
+      "brand": "Peregrine Clothing",
+      "iri": "https://peregrineclothing.co.uk/"
+    },
+    {
+      "brand": "Dr Marty Pets",
+      "iri": "https://drmartypets.com/"
+    },
+    {
+      "brand": "15 Bodegas",
+      "iri": "https://15bodegas.com/"
+    },
+    {
+      "brand": "Crlab",
+      "iri": "https://crlab.com/"
+    },
+    {
+      "brand": "Calzedonia",
+      "iri": "https://calzedonia.com/"
+    },
+    {
+      "brand": "Lichtbox",
+      "iri": "https://lichtbox.ch/"
+    },
+    {
+      "brand": "Tisserand Aromatherapy",
+      "iri": "https://tisserand.com/"
+    },
+    {
+      "brand": "Shopclub",
+      "iri": "https://shopclub.com.br/"
+    },
+    {
+      "brand": "Direnza",
+      "iri": "https://direnza.co.uk/"
+    },
+    {
+      "brand": "Hershesons",
+      "iri": "https://hershesons.com/"
+    },
+    {
+      "brand": "Luxvindu Norway",
+      "iri": "https://luxvindu.no/"
+    },
+    {
+      "brand": "Falconeri",
+      "iri": "https://falconeri.com/"
+    },
+    {
+      "brand": "Fatboy",
+      "iri": "https://fatboyhair.com/"
+    },
+    {
+      "brand": "Incipio",
+      "iri": "https://incipio.com/"
+    },
+    {
+      "brand": "Escarpe",
+      "iri": "https://escarpe.it/"
+    },
+    {
+      "brand": "Autoparti",
+      "iri": "https://autoparti.it/"
+    },
+    {
+      "brand": "Pollin Electronic",
+      "iri": "https://pollin.de/"
+    },
+    {
+      "brand": "Alternate",
+      "iri": "https://alternate.dk/"
+    },
+    {
+      "brand": "Bargain Hardware",
+      "iri": "https://bargainhardware.co.uk/"
+    },
+    {
+      "brand": "Speediance",
+      "iri": "https://speediance.com/"
+    },
+    {
+      "brand": "Exitmusic",
+      "iri": "https://exitmusic.it/"
+    }
+  ]
+}
