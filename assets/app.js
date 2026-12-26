@@ -1042,13 +1042,12 @@ pintrk('page');
     var partnerCards = document.querySelector('.dx-partner-rails');
     if (partnerCards) left.insertBefore(partnerCards, left.firstChild);
     // Monarch Money budgeting app — replaces the Monetag partner box. Pinned as the very first
-    // card of the first static sidebar on every page (left rail; on Shop pages, the top of the
-    // merged right rail), ahead of the partner row and the offer cards.
+    // card of the first static sidebar on every page, ahead of the partner row and offer cards.
     var monarch = document.createElement('aside');
     monarch.className = 'card promo-card side-banner dx-monarch-card';
     monarch.setAttribute('aria-label', 'Monarch Money budgeting app');
     monarch.innerHTML =
-      '<span class="eyebrow">Monarch Money · Budgeting</span>' +
+      '<span class="eyebrow">Monarch Money · 7-day free trial</span>' +
       '<h3>Budget well with Monarch Money</h3>' +
       '<p class="muted">See every account, budget, goal and subscription in one dashboard — and make every dollar intentional.</p>' +
       '<ul class="dx-mm-benefits">' +
@@ -1056,24 +1055,23 @@ pintrk('page');
         '<li>Then $8/month unless you cancel</li>' +
         '<li>Budgets, goals, cash flow &amp; net worth in one place</li>' +
       '</ul>' +
-      '<a class="btn btn-gold" href="https://monarchmoneycreator.sjv.io/NGZyx2" target="_blank" rel="sponsored noopener">Start your free trial &rarr;</a>' +
+      '<a class="btn btn-gold" href="https://monarchmoneycreator.sjv.io/NGZyx2" target="_blank" rel="sponsored noopener">Start your 7-day free trial &rarr;</a>' +
       '<small class="dx-mm-note">Sponsored · Cancel before your trial ends to avoid the subscription.</small>';
     left.insertBefore(monarch, left.firstChild);
     var journalLayout = /^\/journal\/[^/]+/.test(location.pathname) &&
       main.querySelector(':scope > .post-layout-3');
     if (journalLayout && mountJournalRails(journalLayout, left, right)) return;
-    // Shop pages: categories stay on the left; every sponsored box moves into one right-hand column
-    // so the product grid is not squeezed between three sidebars.
+    // Shop pages keep a leading sponsored rail and move page-specific promotions into the
+    // right-hand column.
     if (/^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname)) {
       var shopSide = main.querySelector('.shop-layout > aside.sidebar');
       var extras = [];
       if (shopSide) extras = Array.from(shopSide.children).filter(function (el) { return !el.matches('a.side-link, details'); });
       main.querySelectorAll('aside.product-flexjobs, aside.product-temu').forEach(function (el) { el.removeAttribute('style'); extras.push(el); });
-      right.prepend.apply(right, extras.concat(Array.from(left.children)));
-      right.prepend(monarch);
+      right.prepend.apply(right, extras);
       layout.classList.add('dx-shop-page');
       main.parentNode.insertBefore(layout, main);
-      layout.append(main, right);
+      layout.append(left, main, right);
       return;
     }
     main.parentNode.insertBefore(layout, main);
@@ -1259,20 +1257,106 @@ pintrk('page');
   else mount();
 })();
 
-// Keep the Monarch Money card as the first card of the first static sidebar. The Hero Wars and
-// StoreClaw cards above pin themselves to the top of the right rail after the layout is built,
-// so this final pass re-pins Monarch ahead of them (left rail everywhere; the merged right rail
-// on Shop pages; the Journal article rail keeps it as its featured card).
+(function () {
+  'use strict';
+
+  var OFFERS = [
+    {
+      className: 'dx-scholarshipowl-promo',
+      label: 'ScholarshipOwl · Scholarship giveaway',
+      title: 'Win a share of $50,000 in no-essay scholarships',
+      description: 'Sign up and start a free trial for an opportunity to win a share of $50,000 in no-essay scholarships.',
+      cta: 'Enter the scholarship giveaway',
+      url: 'https://qbzdl.com/g/ogqgc2llx6c0d22003dd59543aadb7/',
+      note: 'Sponsored · Entry requirements, eligibility and prize terms apply. A prize is not guaranteed.'
+    },
+    {
+      className: 'dx-myheritagedna-promo',
+      label: 'MyHeritageDNA · 30-day free trial',
+      title: 'Discover the heritage in your DNA',
+      description: 'The highest technological standards meet the most affordable price on the market. Your DNA reveals your unique heritage — the ethnic groups and geographic regions you originate from. Find new relatives you never knew existed through your shared DNA.',
+      cta: 'Start your 30-day free trial',
+      url: 'https://naiawork.com/g/kmz7w822ucc0d22003dde403a0fd30/',
+      note: 'Sponsored · Trial terms and eligibility apply. Cancel before the trial ends to avoid a subscription.'
+    }
+  ];
+
+  function makeCard(offer) {
+    var card = document.createElement('aside');
+    card.className = 'card promo-card side-banner dx-requested-offer ' + offer.className;
+    card.setAttribute('aria-label', offer.title);
+
+    var label = document.createElement('span');
+    label.className = 'eyebrow';
+    label.textContent = offer.label;
+
+    var title = document.createElement('h3');
+    title.textContent = offer.title;
+
+    var description = document.createElement('p');
+    description.className = 'muted';
+    description.textContent = offer.description;
+
+    var link = document.createElement('a');
+    link.className = 'btn btn-gold';
+    link.href = offer.url;
+    link.target = '_blank';
+    link.rel = 'sponsored noopener';
+    link.textContent = offer.cta + ' →';
+
+    var note = document.createElement('small');
+    note.textContent = offer.note;
+
+    card.append(label, title, description, link, note);
+    return card;
+  }
+
+  function mount() {
+    var pending = OFFERS.filter(function (offer) {
+      return !document.querySelector('.' + offer.className);
+    });
+    if (!pending.length) return;
+
+    var side = document.querySelector('.dx-static-right') ||
+      document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
+      document.querySelector('.shop-layout > aside.sidebar') ||
+      document.querySelector('aside.product-flexjobs');
+    if (side) {
+      pending.forEach(function (offer) { side.appendChild(makeCard(offer)); });
+      return;
+    }
+
+    var box = document.createElement('aside');
+    box.className = 'wrap dx-requested-offers';
+    box.setAttribute('aria-label', 'Sponsored free trial offers');
+    pending.forEach(function (offer) { box.appendChild(makeCard(offer)); });
+    var anchor = document.querySelector('.partner-strip');
+    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    else (document.querySelector('main') || document.body).appendChild(box);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+})();
+
+// Keep the Monarch Money and ScholarshipOwl cards at the top of the leading sidebar.
 (function () {
   function mount() {
-    var m = document.querySelector('.dx-monarch-card');
-    if (!m || /^\/journal\/[^/]+/.test(location.pathname)) return;
-    var shopPage = /^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname);
-    var side = shopPage ? document.querySelector('.dx-static-right') : document.querySelector('.dx-static-left');
-    if (!side) side = document.querySelector('.dx-static-right') ||
+    var cards = [
+      document.querySelector('.dx-monarch-card'),
+      document.querySelector('.dx-scholarshipowl-promo')
+    ].filter(Boolean);
+    if (!cards.length) return;
+    var side = document.querySelector('.dx-static-left') ||
+      document.querySelector('.post-sidebar-left') ||
+      document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
-      document.querySelector('.shop-layout > aside.sidebar');
-    if (side && side.firstElementChild !== m) side.insertBefore(m, side.firstChild);
+      document.querySelector('.shop-layout > aside.sidebar') ||
+      document.querySelector('aside.product-flexjobs');
+    if (!side) return;
+    cards.reverse().forEach(function (card) {
+      side.insertBefore(card, side.firstChild);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
