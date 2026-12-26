@@ -6,7 +6,7 @@
 // Two brand sources are supported:
 //   1. BRANDS below — matched against the resolved cache by store domain, so the
 //      brand name has to appear in the shop's domain.
-//   2. data/convertsocial-brands.json — explicit {brand, iri} pairs, for stores
+//   2. data/convertsocial-brands*.json — explicit {brand, iri} pairs, for stores
 //      whose domain does not contain the brand name (e.g. "FLEXTAIL" on
 //      flextail.com, "Momcozy" on uk.momcozy.com).
 //
@@ -24,7 +24,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'convertsocial-links.json');
 const MANIFEST_FILE = path.join(ROOT, '.cache', 'convertsocial-articles.json');
-const BRAND_PAIRS_FILE = path.join(ROOT, 'data', 'convertsocial-brands.json');
+const BRAND_PAIR_FILES = [
+  path.join(ROOT, 'data', 'convertsocial-brands.json'),
+  path.join(ROOT, 'data', 'convertsocial-brands-new.json'),
+];
 const JOURNAL_DIR = path.join(ROOT, 'journal');
 const SITE = 'https://dealuxapp.com';
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -124,28 +127,47 @@ function matchBrands(resolved) {
   return matches;
 }
 
-// Explicit {brand, iri} pairs from data/convertsocial-brands.json. A store's domain
-// does not always contain its brand name ("FLEXTAIL" on flextail.com, "Momcozy" on
-// uk.momcozy.com), so these are matched by exact destination URL instead of by domain.
+const INAPPROPRIATE_RE = /\b(?:adult|erotic|sexual|porn|dildo|lingerie|underwear|casino|gambling|betting|lottery|lotto|bingo|poker|jackpot|vape|vaping|tobacco|cigars?|hookah|shisha|nicotine|cannabis|marijuana|cbd|hemp|weed|kratom|firearm|guns?|ammunition|ammo|weapon|knives?|holster|blade|machete|sword|counterfeit|replica|escort|webcam|pharmaceutical|peptide|diagnostic|clinic|telehealth|steroids?|anabolic)\b|sex\s?(?:dolls?|toys?)|torso\s?dolls?|head\s?shop|smoke\s?shop|dispensary|clone\s+of\s+perfume|glp-?1|piercing/i;
+
 function matchBrandPairs(resolved) {
-  const matches = new Map(); // brand -> { iri, deeplink }
-  let doc;
-  try {
-    doc = JSON.parse(fs.readFileSync(BRAND_PAIRS_FILE, 'utf8'));
-  } catch {
-    console.log(`SKIP ${path.relative(ROOT, BRAND_PAIRS_FILE)}: unreadable (no explicit brand pairs)`);
-    return matches;
-  }
-  for (const entry of doc.brands || []) {
-    const brand = String(entry?.brand || '').trim();
-    const iri = String(entry?.iri || '').replace(/\/$/, '');
-    if (!brand || !iri) continue;
-    const deeplink = resolved.get(iri);
-    if (!deeplink) {
-      console.log(`SKIP ${brand}: no resolved ConvertSocial deeplink in cache for ${iri}`);
+  const matches = new Map();
+  const seenBrands = new Set();
+  const seenIris = new Set();
+  for (const file of BRAND_PAIR_FILES) {
+    let doc;
+    try {
+      doc = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch {
+      console.log(`SKIP ${path.relative(ROOT, file)}: unreadable (no explicit brand pairs)`);
       continue;
     }
-    matches.set(brand, { iri, deeplink });
+    const brands = Array.isArray(doc.brands) ? doc.brands : [];
+    if (doc.expectedCount !== undefined && brands.length !== doc.expectedCount) {
+      throw new Error(`${path.relative(ROOT, file)} contains ${brands.length} brands; expected ${doc.expectedCount}.`);
+    }
+    for (const entry of brands) {
+      const brand = String(entry?.brand || '').trim();
+      const iri = String(entry?.iri || '').replace(/\/$/, '');
+      if (!brand || !iri) continue;
+      const brandKey = norm(brand);
+      const iriKey = iri.toLowerCase();
+      if (seenBrands.has(brandKey) || seenIris.has(iriKey)) {
+        console.log(`SKIP ${brand}: duplicate brand or IRI in ConvertSocial brand files`);
+        continue;
+      }
+      seenBrands.add(brandKey);
+      seenIris.add(iriKey);
+      if (INAPPROPRIATE_RE.test(`${brand} ${iri}`) || /premium/i.test(brand)) {
+        console.log(`SKIP ${brand}: excluded by inappropriate-content filter`);
+        continue;
+      }
+      const deeplink = resolved.get(iri);
+      if (!deeplink) {
+        console.log(`SKIP ${brand}: no resolved ConvertSocial deeplink in cache for ${iri}`);
+        continue;
+      }
+      matches.set(brand, { iri, deeplink });
+    }
   }
   return matches;
 }

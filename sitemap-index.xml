@@ -52,7 +52,6 @@
 <sitemap><loc>https://dealuxapp.com/sitemap-brands.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-types.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-departments.xml</loc></sitemap>
-<sitemap><loc>https://dealuxapp.com/sitemap-journal.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-jobs.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-pages.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-deals.xml</loc></sitemap>
@@ -63,4 +62,5 @@
 <sitemap><loc>https://dealuxapp.com/sitemap-entradas.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-videos.xml</loc></sitemap>
 <sitemap><loc>https://dealuxapp.com/sitemap-tickets-1.xml</loc></sitemap>
+  <sitemap><loc>https://dealuxapp.com/sitemap-journal.xml</loc></sitemap>
 </sitemapindex>
