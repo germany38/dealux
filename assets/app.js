@@ -1042,8 +1042,7 @@ pintrk('page');
     var partnerCards = document.querySelector('.dx-partner-rails');
     if (partnerCards) left.insertBefore(partnerCards, left.firstChild);
     // Monarch Money budgeting app — replaces the Monetag partner box. Pinned as the very first
-    // card of the first static sidebar on every page (left rail; on Shop pages, the top of the
-    // merged right rail), ahead of the partner row and the offer cards.
+    // card of the first static sidebar on every page, ahead of the partner row and offer cards.
     var monarch = document.createElement('aside');
     monarch.className = 'card promo-card side-banner dx-monarch-card';
     monarch.setAttribute('aria-label', 'Monarch Money budgeting app');
@@ -1062,18 +1061,17 @@ pintrk('page');
     var journalLayout = /^\/journal\/[^/]+/.test(location.pathname) &&
       main.querySelector(':scope > .post-layout-3');
     if (journalLayout && mountJournalRails(journalLayout, left, right)) return;
-    // Shop pages: categories stay on the left; every sponsored box moves into one right-hand column
-    // so the product grid is not squeezed between three sidebars.
+    // Shop pages keep a leading sponsored rail and move page-specific promotions into the
+    // right-hand column.
     if (/^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname)) {
       var shopSide = main.querySelector('.shop-layout > aside.sidebar');
       var extras = [];
       if (shopSide) extras = Array.from(shopSide.children).filter(function (el) { return !el.matches('a.side-link, details'); });
       main.querySelectorAll('aside.product-flexjobs, aside.product-temu').forEach(function (el) { el.removeAttribute('style'); extras.push(el); });
-      right.prepend.apply(right, extras.concat(Array.from(left.children)));
-      right.prepend(monarch);
+      right.prepend.apply(right, extras);
       layout.classList.add('dx-shop-page');
       main.parentNode.insertBefore(layout, main);
-      layout.append(main, right);
+      layout.append(left, main, right);
       return;
     }
     main.parentNode.insertBefore(layout, main);
@@ -1341,20 +1339,24 @@ pintrk('page');
   else mount();
 })();
 
-// Keep the Monarch Money card as the first card of the first static sidebar. The Hero Wars and
-// StoreClaw cards above pin themselves to the top of the right rail after the layout is built,
-// so this final pass re-pins Monarch ahead of them (left rail everywhere; the merged right rail
-// on Shop pages; the Journal article rail keeps it as its featured card).
+// Keep the Monarch Money and ScholarshipOwl cards at the top of the leading sidebar.
 (function () {
   function mount() {
-    var m = document.querySelector('.dx-monarch-card');
-    if (!m || /^\/journal\/[^/]+/.test(location.pathname)) return;
-    var shopPage = /^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname);
-    var side = shopPage ? document.querySelector('.dx-static-right') : document.querySelector('.dx-static-left');
-    if (!side) side = document.querySelector('.dx-static-right') ||
+    var cards = [
+      document.querySelector('.dx-monarch-card'),
+      document.querySelector('.dx-scholarshipowl-promo')
+    ].filter(Boolean);
+    if (!cards.length) return;
+    var side = document.querySelector('.dx-static-left') ||
+      document.querySelector('.post-sidebar-left') ||
+      document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
-      document.querySelector('.shop-layout > aside.sidebar');
-    if (side && side.firstElementChild !== m) side.insertBefore(m, side.firstChild);
+      document.querySelector('.shop-layout > aside.sidebar') ||
+      document.querySelector('aside.product-flexjobs');
+    if (!side) return;
+    cards.reverse().forEach(function (card) {
+      side.insertBefore(card, side.firstChild);
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();

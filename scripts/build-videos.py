@@ -106,8 +106,8 @@ def page_shell(title, desc, canonical, head_extra, main):
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/dealux.css?v=20261226a">
-<link rel="stylesheet" href="/assets/site.css?v=20261226a">
-<script src="/assets/app.js?v=20261226b" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261226b">
+<script src="/assets/app.js?v=20261226c" defer></script>
 {head_extra}
 </head>
 <body data-page="videos">

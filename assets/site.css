@@ -289,8 +289,8 @@ a.card:hover { border-color: var(--gold); }
 .power-deal { display: block; margin: .35rem 0; font-size: .82rem; line-height: 1.35; }
 .power-deal-badge { display: inline-block; margin-right: .3rem; padding: .1rem .45rem; border-radius: 999px; background: var(--gold); color: #111; font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 
-/* Shop pages: category navigation | products | one sponsored column. */
-.dx-page-layout.dx-shop-page { grid-template-columns: minmax(0, 1fr) 250px; max-width: 1500px; }
+/* Shop pages: sponsored | category navigation | products | sponsored. */
+.dx-page-layout.dx-shop-page { grid-template-columns: 200px minmax(0, 1fr) 250px; max-width: 1740px; }
 .shop-layout { grid-template-columns: 230px minmax(0, 1fr); align-items: start; }
 .shop-layout > section { min-width: 0; }
 .shop-layout > .sidebar { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: .75rem .5rem; }
