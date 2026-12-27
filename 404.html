@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="/assets/dealux.css">
 <link rel="stylesheet" href="/assets/site.css?v=20261012b">
 <script>
-// Fallback for hosts that skip the rewrites: send product/ticket URLs to their shared page.
+// Fallback for hosts that skip the rewrites: send product URLs to their shared page.
 (function () {
-  var m = location.pathname.match(/^\/(shop|tickets)\/([^\/]+)\/?$/);
-  if (!m || /^(product|show|brand|department|type)$/.test(m[2])) return;
-  location.replace(m[1] === 'shop' ? '/shop/product/?p=' + m[2] : '/tickets/show/?id=' + (m[2].match(/(?:^|-)([a-z0-9]+)$/) || [])[1]);
+  var m = location.pathname.match(/^\/shop\/([^\/]+)\/?$/);
+  if (!m || /^(product|brand|department|type)$/.test(m[1])) return;
+  location.replace('/shop/product/?p=' + m[1]);
 })();
 </script>
 <script src="/assets/app.js?v=20261012c" defer></script>
@@ -27,7 +27,7 @@
   <div class="wrap header-row">
     <a class="logo" href="/">DEALUX</a>
     <nav class="main-nav">
-      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a><a href="/shop/type/tutoring/">Tutors</a><a href="/tickets/">Tickets</a>
+      <a href="/shop/">Shop</a><a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a><a href="/brands/">Brands</a><a href="/journal/">Journal</a><a href="/jobs/">Jobs</a><a href="/shop/type/tutoring/">Tutors</a>
     </nav>
     <form class="header-search" action="/shop/" method="get" role="search">
       <input type="search" name="q" placeholder="Search 506k+ products" aria-label="Search products">

@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: server-renders /shop/<slug> product pages so search engines
 // get a unique, indexable page per product (title, description, canonical, structured data,
 // links to related products) instead of the shared "Loading…" shell.
-// Only /shop/* and /tickets/* reach Functions (see /_routes.json); everything else stays a free static asset.
+// Only /shop/* reaches Functions (see /_routes.json); everything else stays a free static asset.
 // Data comes from the same static shards the browser uses (/data/img/<n>.json).
 
 import { awinDetails, awinAvailability } from '../../assets/awin-product.mjs';

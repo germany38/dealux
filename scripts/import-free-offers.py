@@ -54,7 +54,7 @@ CATEGORY_ORDER = [
 NAV = ('<a href="/free-offers/">Free Offers</a><a href="/shop/">Shop</a>'
        '<a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a>'
        '<a href="/brands/">Brands</a><a href="/journal/">Journal</a>'
-       '<a href="/jobs/">Jobs</a><a href="/tickets/">Tickets</a>')
+       '<a href="/jobs/">Jobs</a>')
 
 e = lambda s: html.escape(s or '', quote=True)
 

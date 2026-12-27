@@ -158,9 +158,14 @@
   var tokens = function (q) { return slugify(q || '').split('-').filter(Boolean); };
 
   // ---- Shop: client-side search over the static product index ----
+  // The index ships as two shard files so no single asset exceeds Cloudflare Pages'
+  // 25 MiB per-file limit; fetch both and concatenate.
+  var PRODUCTS_SHARDS = ['/data/products-1.txt', '/data/products-2.txt'];
   var productsPromise;
   function loadProducts() {
-    productsPromise = productsPromise || fetch('/data/products.txt').then(function (r) { return r.text(); }).then(function (t) { return t.split('\n').filter(Boolean); });
+    productsPromise = productsPromise || Promise.all(PRODUCTS_SHARDS.map(function (s) {
+      return fetch(s).then(function (r) { return r.text(); });
+    })).then(function (parts) { return parts.join('').split('\n').filter(Boolean); });
     return productsPromise;
   }
   var brandsPromise;

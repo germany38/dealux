@@ -121,11 +121,6 @@ def main():
         new = '\n'.join(kept) + ('\n' if h.endswith('\n') else '')
         if new != h:
             Path(path).write_text(new, encoding='utf-8')
-    legacy = Path('products.txt')
-    if legacy.exists():
-        kept = [l for l in legacy.read_text(encoding='utf-8', errors='ignore').splitlines()
-                if l.strip() and l not in removed and not l.startswith(SLUG)]
-        legacy.write_text('\n'.join(kept) + '\n', encoding='utf-8')
 
     # 7. Journal review pages tied to the Digistore24 account.
     removed = []

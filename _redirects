@@ -10,11 +10,16 @@
 # their old URLs are permanently gone rather than falling through to the shared page.
 /shop/digistore24*    /404.html   410
 
-# Product and ticket pages have no file per item. dealuxapp.com is currently served by a host
-# that ignores netlify.toml and edge functions, so rewrite them to the shared pages here
-# (both pages read the item from the URL path).
+# The tickets section (and the retired /guide/ and /tools/ sections) were removed,
+# so their old URLs are gone: serve an explicit 404 instead of falling back.
+/tickets/*  /404.html   404
+/guide/*    /404.html   404
+/tools/*    /404.html   404
+
+# Product pages have no file per item. dealuxapp.com is currently served by a host
+# that ignores netlify.toml and edge functions, so rewrite them to the shared page here
+# (the page reads the item from the URL path).
 /shop/:slug     /shop/product/   200
-/tickets/:slug  /tickets/show/   200
 
 # The tutor directory now lives inside the Shop as the Tutoring & Lessons section.
 /tutors/state/:st   /shop/type/tutoring/?state=:st  301
