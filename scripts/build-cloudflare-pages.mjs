@@ -2,9 +2,8 @@
 //
 // Static-first behavior:
 // - Copies all non-private sections into .cloudflare-pages/ as real files when under MAX_FILES.
-// - If total files exceed MAX_FILES on the free plan, forwards lowest-traffic sections in
-//   PROXY_ORDER to Netlify via functions/[[path]].js until under the limit.
-// - Copies functions/ into .cloudflare-pages/functions so Pages Functions stay bundled.
+// - Only if total files exceed MAX_FILES on the free plan does it forward lowest-traffic sections
+//   in PROXY_ORDER to Netlify via functions/[[path]].js.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -87,11 +86,13 @@ for (const name of entries) {
 const proxied = new Set(BASE_PROXIED.filter((name) => entries.includes(name)));
 let total = entries.reduce((sum, name) => sum + (proxied.has(name) ? 0 : counts[name]), 0);
 
-for (const name of PROXY_ORDER) {
-  if (total <= MAX_FILES) break;
-  if (!entries.includes(name) || proxied.has(name)) continue;
-  proxied.add(name);
-  total -= counts[name];
+if (total > MAX_FILES) {
+  for (const name of PROXY_ORDER) {
+    if (total <= MAX_FILES) break;
+    if (!entries.includes(name) || proxied.has(name)) continue;
+    proxied.add(name);
+    total -= counts[name];
+  }
 }
 
 const PROXIED = [...proxied];
@@ -101,12 +102,6 @@ for (const name of entries) {
   if (proxied.has(name)) continue;
   copyDir(path.join(ROOT, name), path.join(OUT, name));
   copied.push(name);
-}
-
-// Bundle Cloudflare Pages Functions into the output directory if present.
-const functionsSrc = path.join(ROOT, 'functions');
-if (fs.existsSync(functionsSrc)) {
-  copyDir(functionsSrc, path.join(OUT, 'functions'));
 }
 
 const routes = {
