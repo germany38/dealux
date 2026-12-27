@@ -19,7 +19,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const OUT = path.join(ROOT, '.cloudflare-pages');
 // Set the Cloudflare build environment variable CF_PAGES_PLAN=paid after upgrading. The paid plan
 // allows 100,000 files per deploy, so every section is published as static files: static requests
-// are free and unlimited, and only /shop/<product>, /tickets/<event> and /.netlify/* still run Functions.
+// are free and unlimited, and only /shop/<product> and /.netlify/* still run Functions.
 const PAID = String(process.env.CF_PAGES_PLAN || '').toLowerCase() === 'paid';
 const MAX_FILES = PAID ? 99000 : 19900; // Plan limits are 100,000 / 20,000; keep headroom.
 
@@ -30,7 +30,7 @@ const MAX_FILES = PAID ? 99000 : 19900; // Plan limits are 100,000 / 20,000; kee
 // file limit, the lowest-traffic sections in PROXY_ORDER are forwarded one by one until it fits, so a
 // growing site never fails the build. The Journal joined them when the Awin article imports pushed the
 // site past the limit: its pages are static on Netlify and edge-cached for an hour, so readers still
-// get every article (Shop, tickets and /data stay as real files because Cloudflare's own Functions read
+// get every article (Shop and /data stay as real files because Cloudflare's own Functions read
 // the data shards with env.ASSETS.fetch, which only sees files published with the deploy).
 // /exclusive/, /deals/ and /videos/ are no longer forwarded: their detail pages live in data
 // shards and are rendered by Cloudflare Functions (functions/exclusive/[slug].js,
@@ -43,15 +43,25 @@ const PROXY_ORDER = PAID ? [] : ['jobs', 'entradas', 'journal'];
 const PRIVATE = new Set([
   'exclusive-files', 'netlify', 'db', 'scripts', 'edge-functions', 'functions', 'node_modules',
   'cloudflare-pages', 'netlify.toml', 'wrangler.toml', 'package.json', 'package-lock.json',
-  'deno.lock', 'fetch-products.js', 'dealux_products (1).csv', '_routes.json',
+  'deno.lock', 'fetch-products.js', '_routes.json',
 ]);
+
+// Cloudflare rejects any single asset over 25 MiB; data/products.txt was split into
+// data/products-1.txt + data/products-2.txt (see app.js loadProducts) to stay under it.
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 // Always forwarded: Netlify functions (login, coins, Stripe downloads, etc.) and images.
 const ALWAYS_PROXIED = ['/.netlify/*'];
 
 function countFiles(p) {
   const st = fs.statSync(p);
-  if (!st.isDirectory()) return 1;
+  if (!st.isDirectory()) {
+    if (st.size > MAX_FILE_BYTES) {
+      console.error(`File too large for Cloudflare Pages (25 MiB max): ${path.relative(ROOT, p)} (${(st.size / 1024 / 1024).toFixed(1)} MiB).`);
+      process.exit(1);
+    }
+    return 1;
+  }
   let n = 0;
   for (const name of fs.readdirSync(p)) {
     if (name === '.DS_Store' || name === 'node_modules' || name === '.git') continue;
@@ -98,7 +108,6 @@ const routes = {
     ...ALWAYS_PROXIED,
     ...PROXIED.flatMap((d) => [`/${d}`, `/${d}/*`]),
     '/shop/*',
-    '/tickets/*',
     '/ads/*',
     '/exclusive/*',
     '/deals/*',
@@ -107,7 +116,6 @@ const routes = {
   exclude: [
     '/ads/', '/ads/page/*',
     '/shop/', '/shop/brand/*', '/shop/department/*', '/shop/type/*',
-    '/tickets/', '/tickets/show/*',
     '/exclusive/', '/exclusive/previews/*', '/exclusive/success/*',
     '/exclusive/exclusive.css', '/exclusive/exclusive.js', '/exclusive/success.js',
     '/deals/', '/deals/promotions/',
