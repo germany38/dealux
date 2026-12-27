@@ -2,8 +2,7 @@
 //
 // Static-first behavior:
 // - Copies all non-private sections into .cloudflare-pages/ as real files when under MAX_FILES.
-// - Only if total files exceed MAX_FILES on the free plan does it forward lowest-traffic sections
-//   in PROXY_ORDER to Netlify via functions/[[path]].js.
+// - Forces PROXIED = [] for diagnostics so _routes.json does not forward /jobs, /entradas, or /journal.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -95,7 +94,8 @@ if (total > MAX_FILES) {
   }
 }
 
-const PROXIED = [...proxied];
+// Temporary diagnostic override: confirm whether _routes.json forwarding caused the 404s.
+const PROXIED = [];
 
 const copied = [];
 for (const name of entries) {
