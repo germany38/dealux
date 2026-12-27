@@ -132,6 +132,8 @@ const routes = {
     '/deals/',
     '/deals/promotions/',
     '/videos/',
+    '/journal/',
+    '/jobs/',
   ],
 };
 
