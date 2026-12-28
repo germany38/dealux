@@ -122,11 +122,10 @@ a.card:hover { border-color: var(--gold); }
 .partner-tile:hover, .partner-tile:focus-visible { border-color: var(--gold); transform: translateY(-1px); }
 .partner-tile img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .partner-block { margin: 1.5rem 0 2rem; max-width: 100%; overflow: hidden; }
-/* Featured partners wrap inside the centre column so they never spill over the static sidebars. */
-.partner-block .partner-row { display: flex; flex-wrap: wrap; justify-content: center; }
+/* Featured partners keep the strip's 12-column grid, so every column holds five brands. */
 .partner-block .partner-row { gap: .6rem; }
 .partner-block .partner-row + .partner-row { margin-top: .6rem; }
-.partner-block .partner-tile { width: 102px; height: 39px; padding: 6px 10px; }
+.partner-block .partner-tile { width: 88px; height: 39px; padding: 6px 10px; }
 @media (max-width: 600px) { .partner-row { grid-template-columns: repeat(5, auto); } .partner-tile { width: 73px; height: 27px; padding: 3px 6px; } .partner-block .partner-tile { width: 96px; height: 36px; } }
 .deal-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .deal-card { display: flex; flex-direction: column; gap: .35rem; }
