@@ -4,19 +4,18 @@
   document.addEventListener('error', function (e) { hide(e.target); }, true);
   Array.prototype.forEach.call(document.images, function (img) { if (img.complete && img.naturalWidth === 0 && img.src) hide(img); });
 })();
+
 // TravelPayouts (emrldco.com, t=602381). Loaded once on every page from this shared script.
 (function () {
   if (document.querySelector('script[src*="emrldco.com/NjAyMzgx.js"]')) return;
-  var script = document.createElement("script");
+  var script = document.createElement('script');
   script.async = 1;
-  script.setAttribute("data-cmp-ab", "2");
+  script.setAttribute('data-cmp-ab', '2');
   script.src = 'https://emrldco.com/NjAyMzgx.js?t=602381';
   document.head.appendChild(script);
 })();
+
 // Google AdSense (publisher ca-pub-5723887718258446, "Dealux Ad" responsive unit, slot 2061084255).
-// Loads the AdSense library once and places one responsive unit at the end of the page's main
-// content (just above the footer). Served from this shared script so it runs on every page,
-// whether the site is answered by Netlify or by the Cloudflare Pages copy.
 (function () {
   if (window.__dxAdsense) return;
   window.__dxAdsense = true;
@@ -51,102 +50,61 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place);
   else place();
 })();
-// Ad networks, staggered: each page view loads exactly ONE network, rotating in turn so a
-// visitor never sees Monetag, Adsterra and HilltopAds stacked on the same page.
-//   0 Monetag   – Vignette zone 12187754
-//   1 Adsterra  – popunder
-//   2 HilltopAds – unfoldedtrade.com ad tag
-// The in-page image units (Monetag In-Page Push, Adsterra native banner) were removed because
-// they served dating creatives; don't re-add them.
-// The turn is kept per visitor in localStorage (random start if storage is unavailable).
-// Add ?dxads=monetag|adsterra|hilltop to a URL to preview a specific network.
+
+// Google Analytics (gtag.js).
 (function () {
-  if (window.__dxAds) return;
-  window.__dxAds = true;
-  var NETWORKS = ['monetag', 'adsterra', 'hilltop'];
-  var pick = -1;
-  var forced = (location.search.match(/[?&]dxads=(\w+)/) || [])[1];
-  if (forced) pick = NETWORKS.indexOf(forced);
-  if (pick < 0) {
-    try {
-      var n = parseInt(localStorage.getItem('dx_ad_turn'), 10);
-      if (isNaN(n)) n = Math.floor(Math.random() * NETWORKS.length);
-      pick = n % NETWORKS.length;
-      localStorage.setItem('dx_ad_turn', String((pick + 1) % NETWORKS.length));
-    } catch (e) {
-      pick = Math.floor(Math.random() * NETWORKS.length);
-    }
-  }
-  window.__dxAdNetwork = NETWORKS[pick];
-  function load(src, attrs) {
-    var s = document.createElement('script');
-    s.src = src;
-    s.async = true;
-    for (var k in attrs) s.setAttribute(k, attrs[k]);
-    [document.documentElement, document.body].filter(Boolean).pop().appendChild(s);
-    return s;
-  }
-  function monetag() {
-    load('https://n6wxm.com/vignette.min.js', { 'data-zone': '12187754' });
-  }
-  function adsterra() {
-    load('https://bauval.org/14/5e5de126617e996b572d87f0b61836a4', { 'data-cfasync': 'false' });
-  }
-  function hilltop() {
-    // HilltopAds tag, as supplied by HilltopAds.
-    (function(qcrbg){
-    var d = document,
-        s = d.createElement('script'),
-        l = d.currentScript || d.scripts[d.scripts.length - 1];
-    s.settings = qcrbg || {};
-    s.src = "\/\/unfoldedtrade.com\/bJXXV.sJdCGvl\/0tYIWBcm\/Ie\/mn9mu\/ZBUplQkSP\/TkcJ1\/O\/THYf3pNsDOEWtLNQz\/U\/5rN\/j\/cH0iNqQ_";
-    s.async = true;
-    s.referrerPolicy = 'no-referrer-when-downgrade';
-    if (l && l.parentNode) l.parentNode.insertBefore(s, l); else document.head.appendChild(s);
-    })({});
-  }
-  [monetag, adsterra, hilltop][pick]();
+  var id = 'G-FDZM02YJ3Q';
+  if (document.querySelector('script[src*="googletagmanager.com/gtag/js?id=' + id + '"]')) return;
+  var s = document.createElement('script');
+  s.async = 1;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', id);
 })();
 
-// Google Analytics (gtag.js). Loaded from the shared script so every page is measured.
-(function(){var id='G-FDZM02YJ3Q',s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',id);})();
-
-// Pinterest Tag (base code). Loaded from the shared script so every page can be
-// used for conversion tracking and retargeting audiences.
-!function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+// Pinterest Tag (base code).
+!function (e) {
+  if (!window.pintrk) {
+    window.pintrk = function () { window.pintrk.queue.push(Array.prototype.slice.call(arguments)); };
+    var n = window.pintrk; n.queue = [], n.version = '3.0';
+    var t = document.createElement('script'); t.async = !0; t.src = e;
+    var r = document.getElementsByTagName('script')[0]; r.parentNode.insertBefore(t, r);
+  }
+}('https://s.pinimg.com/ct/core.js');
 pintrk('load', '2613676142219');
 pintrk('page');
 
-// Impact affiliate tracking tag. Loaded from the shared script so it runs on
-// every page that carries affiliate links.
-(function(i,m,p,a,c,t){c.ire_o=p;c[p]=c[p]||function(){(c[p].a=c[p].a||[]).push(arguments)};t=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)})('https://utt.impactcdn.com/P-A5661882-9e84-4a48-8d7e-ab9d5989e7151.js','script','impactStat',document,window);impactStat('trackImpression');
+// Impact affiliate tracking tag.
+(function (i, m, p, a, c, t) {
+  c.ire_o = p; c[p] = c[p] || function () { (c[p].a = c[p].a || []).push(arguments); };
+  t = a.createElement(m); var z = a.getElementsByTagName(m)[0]; t.async = 1; t.src = i; z.parentNode.insertBefore(t, z);
+})('https://utt.impactcdn.com/P-A5661882-9e84-4a48-8d7e-ab9d5989e7151.js', 'script', 'impactStat', document, window);
+impactStat('trackImpression');
 
-// Dealux client-side features. Everything runs in the browser: there is no
-// server, account or database.
+// Dealux client-side features.
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var titleCase = function (s) { return s.replace(/-+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }); };
-  var slugify = function (s) { return s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  var slugify = function (s) { return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
   var params = new URLSearchParams(location.search);
-  document.querySelectorAll('input[aria-label="Search products"]').forEach(function (input) {
-    input.placeholder = 'Search products';
-  });
-  var page = document.body.getAttribute('data-page');
+  $$('input[aria-label="Search products"]').forEach(function (input) { input.placeholder = 'Search products'; });
+  var page = document.body ? document.body.getAttribute('data-page') : '';
 
   // ---- Pinterest conversion events ----
   var pinId = function () { return 'dx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); };
-  var pinTrack = function (name, data) { data.event_id = pinId(); window.pintrk('track', name, data); };
+  var pinTrack = function (name, data) { data.event_id = pinId(); if (window.pintrk) window.pintrk('track', name, data); };
   pinTrack('pagevisit', { property: 'Dealux' });
-  // Brand, type and department listings count as category views.
   var catMatch = location.pathname.match(/^\/shop\/(brand|type|department)\/[^\/]+/);
   if (catMatch) {
     var catTitle = $('h1');
     pinTrack('viewcategory', { line_items: [{ product_category: catTitle ? catTitle.textContent.trim() : document.title }] });
   }
-  // Searches: report the query once the visitor stops typing or submits.
   $$('[data-search-form], [data-brand-filter]').forEach(function (f) {
     var last = '';
     var report = function () {
@@ -157,7 +115,6 @@ pintrk('page');
     f.addEventListener('submit', report);
     f.addEventListener('input', function () { clearTimeout(report.t); report.t = setTimeout(report, 1500); });
   });
-  // Checkout: clicks on store "Buy" links (product pages) and Stripe buy buttons (exclusive items).
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-product-link], a[href^="https://buy.stripe.com/"]');
     if (!a) return;
@@ -168,9 +125,7 @@ pintrk('page');
     pinTrack('checkout', data);
   });
 
-  // ---- Partner logos: compact strip under the header on every page, plus
-  // a larger block on the homepage. Each logo sits in its own tile so
-  // neighbouring links can't be mis-clicked. ----
+  // ---- Partner logos (Admitad white featured-partner strip) ----
   var PARTNERS = [
     [['ItaliaRail', 'https://ujhjj.com/g/ca326rdm5vc0d22003ddef1cea9751/', 'italiarail.svg'],
      ['Vagamo', 'https://rthsu.com/g/0lyhuakd0ec0d22003dd6ac117ee14/', 'vagamo.svg'],
@@ -233,7 +188,6 @@ pintrk('page');
      ['PDFFiller', 'https://bednari.com/g/ml1y8ck0k7c0d22023ddab072b2ee3/', 'pdffiller.svg'],
      ['Chicco', 'https://dorinebeaumont.com/g/407f9c2a7ac0d22023dd1fffad291b/', 'chicco.svg']]
   ];
-  // Displayed in rows of 12; extras start their own row.
   var ALL_PARTNERS = [].concat.apply([], PARTNERS), PARTNER_ROWS = [];
   for (var pi = 0; pi < ALL_PARTNERS.length; pi += 12) PARTNER_ROWS.push(ALL_PARTNERS.slice(pi, pi + 12));
   function partnerRows() {
@@ -247,31 +201,37 @@ pintrk('page');
   var siteHeader = $('.site-header');
   var strip = '<nav class="partner-strip" aria-label="Partner deals"><div class="wrap">' + partnerRows() + '</div></nav>';
   if (siteHeader) siteHeader.insertAdjacentHTML('afterend', strip);
-  else document.body.insertAdjacentHTML('afterbegin', strip);
+  else if (document.body) document.body.insertAdjacentHTML('afterbegin', strip);
+
+  var stripEl = $('.partner-strip');
+  if (stripEl) stripEl.insertAdjacentHTML('afterend',
+    '<aside class="tpt-side" aria-label="Partner site">' +
+      '<span class="eyebrow">Partner site</span>' +
+      '<strong>Teachers Pay Teachers</strong>' +
+      '<p class="muted">Classroom-ready lessons, worksheets and activities from The Teacher Storefront.</p>' +
+      '<a class="btn btn-gold" href="https://www.teacherspayteachers.com/store/the-teacher-storefront" target="_blank" rel="noopener">Visit the store</a>' +
+    '</aside>');
   $$('[data-partner-logos]').forEach(function (el) { el.innerHTML = partnerRows(); });
 
   // ---- Shared incremental result rendering ----
   function paginate(items, render, container, more, count, label, size, initial) {
+    if (!container || !count) return;
     var shown = 0, step = initial || size;
     container.innerHTML = '';
     count.textContent = items.length.toLocaleString() + ' ' + label;
     function next() {
       container.insertAdjacentHTML('beforeend', items.slice(shown, shown + step).map(render).join(''));
       shown += step; step = size;
-      more.classList.toggle('hidden', shown >= items.length);
+      if (more) more.classList.toggle('hidden', shown >= items.length);
       fillImages(container);
     }
-    more.onclick = next;
+    if (more) more.onclick = next;
     next();
   }
-  // ---- Product photos: static slug -> URL shards built by scripts/build.mjs ----
+
+  // ---- Product photos ----
   var IMG_SHARDS = 64, shards = {};
   function shardOf(slug) { var h = 5381; for (var i = 0; i < slug.length; i++) h = ((h * 33) ^ slug.charCodeAt(i)) >>> 0; return h % IMG_SHARDS; }
-  // Product record: [name, price, currency, brand, image, affiliate link]
-  // Product pages (product === true) check the awin overlays for every slug, because merchant
-  // feeds such as Fashion Nova are stored there without an "awin-" prefix. Listings only check
-  // them for awin- slugs so they don't download the larger overlay shards. data/awin2 holds the
-  // newest imports (scripts/import-awin-slim.py) and wins over the older layers.
   function detailsFor(slug, product) {
     var n = shardOf(slug);
     function load(path) {
@@ -280,8 +240,13 @@ pintrk('page');
       }).catch(function () { delete shards[path]; return {}; }));
     }
     function legacy() { return load('img/' + n).then(function (map) { return map[slug] || []; }); }
-    function recent() { return load('awin/' + n).then(function (map) { return map[slug] || legacy(); }); }
-    return (product || slug.indexOf('awin-') === 0) ? load('awin2/' + n).then(function (map) { return map[slug] || recent(); }) : legacy();
+    if (slug.indexOf('awin-') === 0) {
+      return load('awin2/' + n).then(function (map) {
+        if (map[slug]) return map[slug];
+        return load('awin/' + n).then(function (map) { return map[slug] || legacy(); });
+      });
+    }
+    return product ? load('awin/' + n).then(function (map) { return map[slug] || legacy(); }) : legacy();
   }
   function money(price, currency) {
     if (!price) return '';
@@ -294,7 +259,7 @@ pintrk('page');
       var card = img.closest('.product-card');
       detailsFor(slug).then(function (d) {
         if (card) {
-          if (d[0]) $('h3', card).textContent = d[0];
+          if (d[0] && $('h3', card)) $('h3', card).textContent = d[0];
           var meta = $('.muted', card);
           if (meta && (d[1] || d[3])) meta.textContent = [money(d[1], d[2]), d[3]].filter(Boolean).join(' · ');
           if (d[7] && d[7].power_deal && !$('.power-deal', card)) {
@@ -306,18 +271,18 @@ pintrk('page');
           }
         }
         if (!d[4]) return;
-        img.onerror = function () { img.parentNode.classList.remove('has-img'); img.remove(); };
+        img.onerror = function () { if (img.parentNode) img.parentNode.classList.remove('has-img'); img.remove(); };
         img.src = d[4];
-        img.parentNode.classList.add('has-img');
+        if (img.parentNode) img.parentNode.classList.add('has-img');
       });
     });
   }
   var tokens = function (q) { return slugify(q || '').split('-').filter(Boolean); };
 
-  // ---- Shop: client-side search over the static product index ----
+  // ---- Shop ----
+  var PRODUCTS_SHARDS = ['/data/products-1.txt', '/data/products-2.txt'];
   var productsPromise, awinProductsPromise;
-  // Kept in sync with the catalogue by scripts/update-counts.py.
-  var CATALOG_TOTAL = '579k+';
+  var CATALOG_TOTAL = '506k+';
   $$('.header-search input[name=q]').forEach(function (input) { input.placeholder = 'Search ' + CATALOG_TOTAL + ' products'; });
   function readProductList(url) {
     return fetch(url).then(function (r) {
@@ -332,22 +297,21 @@ pintrk('page');
     }));
   }
   function loadProducts() {
-    productsPromise = productsPromise || Promise.all([loadAwinProducts(), readProductList('/data/products.txt')]).then(function (lists) {
-      return Array.from(new Set(lists[0].concat(lists[1])));
-    }).catch(function (error) { productsPromise = null; throw error; });
+    productsPromise = productsPromise || Promise.all(PRODUCTS_SHARDS.map(function (s) {
+      return fetch(s).then(function (r) { if (!r.ok) throw new Error('shard'); return r.text(); });
+    })).then(function (parts) { return parts.join('').split('\n').filter(Boolean); }).catch(function () {
+      productsPromise = null;
+      return loadAwinProducts().catch(function () { return []; });
+    });
     return productsPromise;
   }
   var brandsPromise;
   function loadBrands() {
-    brandsPromise = brandsPromise || fetch('/data/brands.json').then(function (r) { return r.json(); }).then(function (list) {
+    brandsPromise = brandsPromise || fetch('/data/brands.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       return list.map(function (b) { return { name: b[0], link: b[1], slug: slugify(b[0]) }; }).sort(function (a, b) { return b.slug.length - a.slug.length; });
-    });
+    }).catch(function () { return []; });
     return brandsPromise;
   }
-  // Brand slug -> [journal article slug, exclusive PDF category, PDF label,
-  // brand affiliate link]. Built by scripts/shop_brand_ctas.py so shop pages
-  // can link the brand's Journal guide, its own affiliate link and its most
-  // applicable Exclusive PDF download without rewriting static pages.
   var brandShopPromise;
   function loadBrandShop() {
     brandShopPromise = brandShopPromise || fetch('/data/brand-shop.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
@@ -364,59 +328,57 @@ pintrk('page');
   if (page === 'shop') {
     var results = $('[data-results]');
     var form = $('[data-search-form]');
-    var keywords = (results.getAttribute('data-keywords') || '').split(' ').filter(Boolean);
-    // Brand, type and department pages ship their own product list.
-    var listUrl = results.getAttribute('data-list');
-    var source = listUrl ? fetch(listUrl).then(function (r) { return r.json(); }) : null;
-    form.q.value = params.get('q') || '';
-    // Tutor listings end in -<state>-<id>, so ?state=ca narrows them to one state.
-    var stateCode = (params.get('state') || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 2);
-    var stateRe = stateCode ? new RegExp('-' + stateCode + '-\\d+$') : null;
-    document.querySelectorAll('[data-state-chip]').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-state-chip') === stateCode); });
-    // Brand landing pages: the brand's Journal guide sits on top of its own
-    // affiliate outbound link and the most applicable Exclusive PDF download.
-    var brandMatch = (listUrl || '').match(/brand-([a-z0-9-]+)\.json/);
-    if (brandMatch) {
-      loadBrandShop().then(function (map) {
-        var entry = map[brandMatch[1]];
-        var form = $('.filter-bar');
-        if (!entry || !form || $('.dx-brand-cta', form.parentNode)) return;
-        var buttons = brandCta(titleCase(brandMatch[1].replace(/-/g, ' ')), entry);
-        if (buttons) form.insertAdjacentHTML('beforebegin', buttons);
-      });
+    if (results && form) {
+      var keywords = (results.getAttribute('data-keywords') || '').split(' ').filter(Boolean);
+      var listUrl = results.getAttribute('data-list');
+      var source = listUrl ? fetch(listUrl).then(function (r) { return r.ok ? r.json() : []; }) : null;
+      form.q.value = params.get('q') || '';
+      var stateCode = (params.get('state') || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 2);
+      var stateRe = stateCode ? new RegExp('-' + stateCode + '-\\d+$') : null;
+      $$('[data-state-chip]').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-state-chip') === stateCode); });
+      var brandMatch = (listUrl || '').match(/brand-([a-z0-9-]+)\.json/);
+      if (brandMatch) {
+        loadBrandShop().then(function (map) {
+          var entry = map[brandMatch[1]];
+          var brandForm = $('.filter-bar');
+          if (!entry || !brandForm || $('.dx-brand-cta', brandForm.parentNode)) return;
+          var buttons = brandCta(titleCase(brandMatch[1].replace(/-/g, ' ')), entry);
+          if (buttons) brandForm.insertAdjacentHTML('beforebegin', buttons);
+        });
+      }
+      var shopCount = $('[data-result-count]'), shopMore = $('[data-load-more]'), searchVersion = 0;
+      var run = function (full) {
+        var version = ++searchVersion;
+        var q = tokens(form.q.value);
+        var recent = !source && !full && !q.length && !keywords.length && !stateRe;
+        if (shopMore) shopMore.classList.add('hidden');
+        (source || (recent ? loadAwinProducts() : loadProducts())).then(function (all) {
+          if (version !== searchVersion) return;
+          if (form.q && !form.q.dataset.counted) {
+            form.q.dataset.counted = 1;
+            form.q.placeholder = 'Search ' + (source ? all.length.toLocaleString('en-US') : CATALOG_TOTAL) + ' products by name or brand…';
+          }
+          var items = q.length || keywords.length || stateRe ? all.filter(function (slug) {
+            if (keywords.length && !keywords.some(function (k) { return slug.split('-').some(function (p) { return p.indexOf(k) === 0; }); })) return false;
+            if (stateRe && !stateRe.test(slug)) return false;
+            return q.every(function (w) { return slug.indexOf(w) !== -1; });
+          }) : all;
+          paginate(items, function (slug) {
+            return '<a class="card product-card" href="/shop/' + encodeURIComponent(slug) + '"><span class="product-thumb"><img data-img-slug="' + esc(slug) + '" loading="lazy" referrerpolicy="no-referrer" alt=""></span><h3>' + esc(titleCase(slug)) + '</h3><span class="muted">View product →</span></a>';
+          }, results, shopMore, shopCount, 'products', 24, full ? 48 : 24);
+          if (recent && shopCount && shopCount.dataset.catalogTotal) {
+            shopCount.textContent = shopCount.dataset.catalogTotal + ' products · New arrivals first';
+            if (shopMore) {
+              shopMore.classList.remove('hidden');
+              shopMore.onclick = function () { run(true); };
+            }
+          }
+        });
+      };
+      form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+      form.q.addEventListener('input', function () { clearTimeout(run.t); run.t = setTimeout(run, 200); });
+      run();
     }
-    var shopCount = $('[data-result-count]'), shopMore = $('[data-load-more]'), searchVersion = 0;
-    var run = function (full) {
-      var version = ++searchVersion;
-      var q = tokens(form.q.value);
-      var recent = !source && !full && !q.length && !keywords.length && !stateRe;
-      shopMore.classList.add('hidden');
-      (source || (recent ? loadAwinProducts() : loadProducts())).then(function (all) {
-        if (version !== searchVersion) return;
-        if (!form.q.dataset.counted) {
-          form.q.dataset.counted = 1;
-          form.q.placeholder = 'Search ' + (source ? all.length.toLocaleString('en-US') : CATALOG_TOTAL) + ' products by name or brand…';
-        }
-        var items = q.length || keywords.length || stateRe ? all.filter(function (slug) {
-          if (keywords.length && !keywords.some(function (k) { return slug.split('-').some(function (p) { return p.indexOf(k) === 0; }); })) return false;
-          if (stateRe && !stateRe.test(slug)) return false;
-          return q.every(function (w) { return slug.indexOf(w) !== -1; });
-        }) : all;
-        paginate(items, function (slug) {
-          return '<a class="card product-card" href="/shop/' + encodeURIComponent(slug) + '"><span class="product-thumb"><img data-img-slug="' + esc(slug) + '" loading="lazy" referrerpolicy="no-referrer" alt=""></span><h3>' + esc(titleCase(slug)) + '</h3><span class="muted">View product →</span></a>';
-        }, results, shopMore, shopCount, 'products', 24, full ? 48 : 24);
-        if (recent) {
-          shopCount.textContent = shopCount.dataset.catalogTotal + ' products · New arrivals first';
-          shopMore.classList.remove('hidden');
-          shopMore.onclick = function () { run(true); };
-        }
-      }).catch(function () {
-        if (version === searchVersion) shopCount.textContent = 'Could not load the catalog. Try searching again.';
-      });
-    };
-    form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
-    form.q.addEventListener('input', function () { clearTimeout(run.t); run.t = setTimeout(run, 200); });
-    run();
   }
 
   if (page === 'product') {
@@ -424,100 +386,102 @@ pintrk('page');
     var slug = params.get('p') || (pathSlug && pathSlug[1] !== 'product' ? decodeURIComponent(pathSlug[1]) : '');
     var name = titleCase(slug) || 'Product not found';
     document.title = name + ' — Dealux';
-    $('[data-product-name]').textContent = name;
-    $('[data-product] img[data-img-slug]').setAttribute('data-img-slug', slug);
+    var nameEl = $('[data-product-name]');
+    if (nameEl) nameEl.textContent = name;
+    var prodImg = $('[data-product] img[data-img-slug]');
+    if (prodImg) prodImg.setAttribute('data-img-slug', slug);
     fillImages($('[data-product]'));
     var link = $('[data-product-link]');
     var record = [];
     detailsFor(slug, true).then(function (d) {
       record = d;
-      if (d[0]) { $('[data-product-name]').textContent = d[0]; document.title = d[0] + ' — Dealux'; }
-      $('[data-product-brand]').textContent = [money(d[1], d[2]), d[3] && 'by ' + d[3]].filter(Boolean).join(' · ');
-      if (d[1]) { link.setAttribute('data-value', d[1]); link.setAttribute('data-currency', d[2] || 'USD'); }
-      if (d[5]) {
-        link.href = d[5];
-        link.setAttribute('rel', 'sponsored noopener');
-        link.textContent = 'Buy at ' + (d[3] || 'the store') + ' →';
-        return;
-      }
-      // No stored product link: fall back to the brand's own affiliate link.
-      return loadBrands().then(function (brands) {
-        var key = slugify(d[3] || '');
-        var brand = brands.filter(function (b) { return b.slug && (b.slug === key || slug === b.slug || slug.indexOf(b.slug + '-') === 0); })[0];
-        if (brand) {
-          if (!d[3]) $('[data-product-brand]').textContent = 'by ' + brand.name;
-          link.href = brand.link;
-          link.textContent = 'Shop at ' + brand.name + ' →';
-        } else {
-          link.href = '/brands/';
-          link.removeAttribute('target');
-          link.textContent = 'Browse our brands →';
+      if (d[0] && nameEl) { nameEl.textContent = d[0]; document.title = d[0] + ' — Dealux'; }
+      var brandEl = $('[data-product-brand]');
+      if (brandEl) brandEl.textContent = [money(d[1], d[2]), d[3] && 'by ' + d[3]].filter(Boolean).join(' · ');
+      if (link) {
+        if (d[1]) { link.setAttribute('data-value', d[1]); link.setAttribute('data-currency', d[2] || 'USD'); }
+        if (d[5]) {
+          link.href = d[5];
+          link.setAttribute('rel', 'sponsored noopener');
+          link.textContent = 'Buy at ' + (d[3] || 'the store') + ' →';
+          return;
         }
-      });
+        return loadBrands().then(function (brands) {
+          var key = slugify(d[3] || '');
+          var brand = brands.filter(function (b) { return b.slug && (b.slug === key || slug === b.slug || slug.indexOf(b.slug + '-') === 0); })[0];
+          if (brand) {
+            if (!d[3] && brandEl) brandEl.textContent = 'by ' + brand.name;
+            link.href = brand.link;
+            link.textContent = 'Shop at ' + brand.name + ' →';
+          } else {
+            link.href = '/brands/';
+            link.removeAttribute('target');
+            link.textContent = 'Browse our brands →';
+          }
+        });
+      }
     }).then(function () {
+      if (!link) return;
       link.classList.remove('hidden');
-      // The brand's Journal guide sits on top of the brand's own affiliate
-      // outbound link, with the most applicable Exclusive PDF underneath.
       loadBrandShop().then(function (map) {
         var entry = map[slugify(record[3] || '')];
         if (!entry) return;
         if (entry[0]) link.insertAdjacentHTML('beforebegin',
-          '<a class="btn btn-dark" href="/journal/' + encodeURIComponent(entry[0]) + '/">Read our ' + esc(record[3] || 'the brand') + ' guide →</a>');
+          '<a class="btn btn-dark" href="/journal/' + encodeURIComponent(entry[0]) + '/">Read our ' + esc(record[3]) + ' guide →</a>');
         if (entry[1]) link.insertAdjacentHTML('afterend',
           '<a class="btn btn-gold" href="/exclusive/?category=' + encodeURIComponent(entry[1]) + '">Get the ' + esc(entry[2]) + ' PDF →</a>');
       });
     });
   }
 
-  // ---- Brand directory: filter the pre-rendered list ----
+  // ---- Brand directory ----
   if (page === 'brands') {
     var bf = $('[data-brand-filter]');
     var rows = $$('.brand-list li');
-    var filterBrands = function () {
-      var q = bf.q.value.trim().toLowerCase(), c = bf.category ? bf.category.value : '', n = 0;
-      rows.forEach(function (li) {
-        var ok = (!q || li.getAttribute('data-name').indexOf(q) !== -1) && (!c || li.getAttribute('data-category') === c);
-        li.hidden = !ok; if (ok) n++;
-      });
-      $('[data-result-count]').textContent = n.toLocaleString() + ' brands';
-    };
-    bf.addEventListener('input', filterBrands);
-    bf.addEventListener('submit', function (e) { e.preventDefault(); });
+    if (bf) {
+      var filterBrands = function () {
+        var q = bf.q.value.trim().toLowerCase(), c = bf.category ? bf.category.value : '', n = 0;
+        rows.forEach(function (li) {
+          var ok = (!q || li.getAttribute('data-name').indexOf(q) !== -1) && (!c || li.getAttribute('data-category') === c);
+          li.hidden = !ok; if (ok) n++;
+        });
+        var countEl = $('[data-result-count]');
+        if (countEl) countEl.textContent = n.toLocaleString() + ' brands';
+      };
+      bf.addEventListener('input', filterBrands);
+      bf.addEventListener('submit', function (e) { e.preventDefault(); });
+    }
   }
 
-  // ---- Journal: client-side search over the static article index ----
+  // ---- Journal (clean fetch, no injected error banners) ----
   if (page === 'journal') {
     var jf = $('[data-search-form]');
     var jr = $('[data-results]');
-    jf.q.value = params.get('q') || '';
-    jf.topic.value = params.get('topic') || '';
-    var posts, journalVersion = 0;
-    var runJournal = function (initial) {
-      var version = ++journalVersion;
-      posts = posts || fetch('/data/journal.json').then(function (r) {
-        if (!r.ok) throw new Error('Could not load articles');
-        return r.json();
-      }).catch(function (error) { posts = null; throw error; });
-      posts.then(function (list) {
-        if (version !== journalVersion) return;
-        var q = jf.q.value.trim().toLowerCase(), topic = jf.topic.value;
-        var items = list.filter(function (p) { return (!topic || p[2] === topic) && (!q || p[1].toLowerCase().indexOf(q) !== -1); });
-        paginate(items, function (p) {
-          return '<a class="card post-card" href="/journal/' + p[0] + '/">' + (p[4] ? '<img loading="lazy" src="' + esc(p[4]) + '" alt="">' : '') +
-            '<span class="eyebrow">' + esc(titleCase(p[2] || 'journal')) + ' · <time datetime="' + esc(p[3]) + '">' + esc(p[3]) + '</time></span><h3>' + esc(p[1]) + '</h3></a>';
-        }, jr, $('[data-load-more]'), $('[data-result-count]'), 'articles', 24, initial);
-      }).catch(function () {
-        if (version === journalVersion) $('[data-result-count]').textContent = 'Could not load the article index. Try again.';
-      });
-    };
-    jf.addEventListener('input', function () { clearTimeout(runJournal.t); runJournal.t = setTimeout(function () { runJournal(); }, 150); });
-    jf.addEventListener('submit', function (e) { e.preventDefault(); runJournal(); });
-    $('[data-load-more]').onclick = function () { runJournal(72); };
-    if (jf.q.value || jf.topic.value) runJournal();
+    if (jf && jr) {
+      jf.q.value = params.get('q') || '';
+      jf.topic.value = params.get('topic') || '';
+      var posts;
+      var runJournal = function (initial) {
+        (posts ? Promise.resolve(posts) : fetch('/data/journal.json').then(function (r) { return r.json(); })).then(function (list) {
+          posts = list;
+          var q = jf.q.value.trim().toLowerCase(), topic = jf.topic.value;
+          var items = list.filter(function (p) { return (!topic || p[2] === topic) && (!q || p[1].toLowerCase().indexOf(q) !== -1); });
+          paginate(items, function (p) {
+            return '<a class="card post-card" href="/journal/' + p[0] + '/">' + (p[4] ? '<img loading="lazy" src="' + esc(p[4]) + '" alt="">' : '') +
+              '<span class="eyebrow">' + esc(titleCase(p[2] || 'journal')) + ' · ' + p[3] + '</span><h3>' + esc(p[1]) + '</h3></a>';
+          }, jr, $('[data-load-more]'), $('[data-result-count]'), 'articles', 24, initial);
+        });
+      };
+      jf.addEventListener('input', function () { clearTimeout(runJournal.t); runJournal.t = setTimeout(function () { runJournal(); }, 150); });
+      jf.addEventListener('submit', function (e) { e.preventDefault(); runJournal(); });
+      var moreBtn = $('[data-load-more]');
+      if (moreBtn) moreBtn.onclick = function () { runJournal(48); };
+      if (jf.q.value || jf.topic.value) runJournal();
+    }
   }
 })();
 
-// ---- Share bar on every detail page (deal, shop item, exclusive, article, job, ticket) ----
+// ---- Share bar on every detail page ----
 (function () {
   'use strict';
   var h1 = document.querySelector('main h1, h1');
@@ -556,15 +520,14 @@ pintrk('page');
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');
     if (b) { copy().then(function () { b.textContent = '✓ Link copied'; setTimeout(function () { b.textContent = '🔗 Copy link'; }, 2000); }); return; }
-    // Apps without a web share URL: copy the link first so it can be pasted there.
     if (e.target.closest('[data-copyfirst]')) copy();
   });
 })();
 
-// Contact Dealux Support box, injected at the bottom of every page (Netlify Forms: "support-contact").
+// Contact Dealux Support box
 (function () {
   function mount() {
-    if (document.getElementById('dx-support')) return;
+    if (document.getElementById('dx-support') || !document.body) return;
     var box = document.createElement('section');
     box.id = 'dx-support';
     box.setAttribute('aria-labelledby', 'dx-support-title');
@@ -591,14 +554,12 @@ pintrk('page');
       '<input type="hidden" name="subject" value="Dealux support request (%{submissionId})">' +
       '<button type="submit">Send message</button><div class="dx-status" role="status"></div></form>';
     var footer = document.querySelector('body > footer');
-    if (footer) footer.parentNode.insertBefore(box, footer); else document.body.appendChild(box);
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer); else document.body.appendChild(box);
     var form = box.querySelector('form'), status = box.querySelector('.dx-status'), btn = box.querySelector('button');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       form.page.value = location.href;
       btn.disabled = true; status.style.color = '#555'; status.textContent = 'Sending…';
-      // dealuxapp.com is fronted by a host that rejects POSTs (405), so off Netlify the submission goes
-      // straight to the Netlify deploy. That reply has no CORS headers, hence "no-cors" (opaque response).
       var onNetlify = /\.netlify\.app$/.test(location.hostname) || location.hostname === 'localhost';
       fetch(onNetlify ? '/__forms.html' : 'https://dealux.netlify.app/__forms.html', { method: 'POST', mode: onNetlify ? 'same-origin' : 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
         .then(function (r) {
@@ -613,7 +574,7 @@ pintrk('page');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
-// Terms of Service & Privacy Policy link, added to the site footer on every page.
+// Terms of Service & Privacy Policy link
 (function () {
   function mount() {
     var footer = document.querySelector('.site-footer .wrap, body > footer');
@@ -625,9 +586,7 @@ pintrk('page');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
-// Admitad, Temu and FlexJobs partner cards, guaranteed on every page. Cards a page already
-// ships in its own sidebar are left alone; any that are missing are added to that sidebar,
-// or, on pages without one, to a partner row just above the footer.
+// Admitad, Temu, FlexJobs and Mercor partner cards
 (function () {
   var CARDS = [
     ['twnfz.com/g/vtnpdcgcecc0d22003ddbef570c363', '<div class="card promo-card side-banner">' +
@@ -655,12 +614,12 @@ pintrk('page');
       '<a class="btn btn-gold" href="https://t.mercor.com/aOxh6" target="_blank" rel="sponsored noopener">Apply on Mercor →</a></div>']
   ];
   function mount() {
-    if (document.querySelector('.dx-partner-cards')) return;
+    if (document.querySelector('.dx-partner-cards') || !document.body) return;
     var missing = CARDS.filter(function (c) { return !document.querySelector('.promo-card a[href*="' + c[0] + '"]'); });
     if (!missing.length) return;
     var html = missing.map(function (c) { return c[1]; }).join('');
     var existing = document.querySelector('.post-sidebar .promo-card, .ex-widgets .promo-card, aside .promo-card');
-    if (existing) {
+    if (existing && existing.parentNode) {
       var wrap = document.createElement('div');
       wrap.className = 'dx-partner-cards';
       wrap.style.cssText = 'display:contents';
@@ -677,17 +636,12 @@ pintrk('page');
     box.setAttribute('aria-label', 'Sponsored partners');
     box.innerHTML = html;
     var footer = document.querySelector('.site-footer, body > footer');
-    if (footer) footer.parentNode.insertBefore(box, footer); else document.body.appendChild(box);
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(box, footer); else document.body.appendChild(box);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
-// Partner row: three compact sponsor boxes (AWIN, Gumroad, Takefluence)
-// shown on every page as a static (in-flow, non-floating) row directly below the white
-// partner-logo strip, so they're on screen as the page opens. Each whole box is one link; the
-// longer description is kept as its hover tooltip to keep the row short. The Monetag box was
-// replaced by the Monarch Money sidebar card injected further down. The
-// Bulent Labs QA product row stays above the footer on Journal, Shop, Tutoring and Tickets pages.
+// Partner row (Admitad/Gumroad/Takefluence/AWIN) + Bulent Labs QA cards
 (function () {
   var m = location.pathname.match(/^\/(jobs|journal|shop|tickets|tutors)(\/|$)/);
   var withQA = !!m && m[1] !== 'jobs';
@@ -705,6 +659,9 @@ pintrk('page');
     ['Gumroad', 'Gumroad · Digital products', 'Gumroad: Shop for digital products today!',
       'Discover ebooks, courses, templates, software and more from independent creators.',
       'https://gumroad.com/discover?a=938737555', 'Discover on Gumroad →'],
+    ['Admitad', 'Admitad · Publishers', 'Turn Your Traffic Into Revenue with Admitad',
+      'Connect with global brands and monetize your website, blog or social audience.',
+      'https://twnfz.com/g/vtnpdcgcecc0d22003ddbef570c363/', 'Join Admitad →'],
     ['Takefluence', 'Takefluence · Creators', 'Turn Your Influence Into Income',
       'From personal profiles to themed pages — monetize with Takefluence. No matter the platform or following.',
       'https://takefluence.com/?ref=DLOOA', 'Join Takefluence →']
@@ -716,10 +673,10 @@ pintrk('page');
       '<span class="dx-pc-cta">' + c[5] + '</span></a>';
   }
   function mount() {
-    if (document.querySelector('.dx-partner-rails')) return;
+    if (document.querySelector('.dx-partner-rails') || !document.body) return;
     var css = document.createElement('style');
     css.textContent =
-      '.dx-partner-rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:1240px;margin:.6rem auto;padding:0 16px}' +
+      '.dx-partner-rails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1240px;margin:.6rem auto;padding:0 16px}' +
       '@media(max-width:900px){.dx-partner-rails{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.dx-partner-rails{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
       '.dx-partner-rail{display:contents}' +
       '.dx-partner-rails .dx-partner-card{display:flex;flex-direction:column;gap:3px;margin:0;padding:8px 10px;text-decoration:none;color:inherit;min-width:0}' +
@@ -738,7 +695,7 @@ pintrk('page');
     rail.innerHTML = CARDS.map(card).join('');
 
     var footer = document.querySelector('.site-footer, body > footer');
-    var parent = footer ? footer.parentNode : document.body;
+    var parent = footer && footer.parentNode ? footer.parentNode : document.body;
     if (withQA) {
       var qa = document.createElement('section');
       qa.className = 'wrap dx-bulent';
@@ -752,15 +709,13 @@ pintrk('page');
       parent.insertBefore(qa, footer || null);
     }
     var strip = document.querySelector('.partner-strip');
-    if (strip) strip.parentNode.insertBefore(rail, strip.nextSibling);
+    if (strip && strip.parentNode) strip.parentNode.insertBefore(rail, strip.nextSibling);
     else parent.insertBefore(rail, footer || null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
-
-// Top-converting offers: 3–5 cards, shuffled on every page view, in the sidebar of Shop
-// (incl. tutors), Journal article and Tickets pages. Free trials and $0 sign-ups first.
+// Top-converting offers
 (function () {
   var p = location.pathname;
   if (!/^\/(shop|tickets|tutors)(\/|$)/.test(p) && !/^\/journal\/[^\/]+/.test(p)) return;
@@ -775,7 +730,7 @@ pintrk('page');
     ['FlexJobs · Remote work', 'Find legit work-from-home jobs', 'Hand-screened remote and flexible jobs. No ads, scams or junk.', 'https://flexjobs.sjv.io/c/5661882/1847140/20168', 'Start your trial →']
   ];
   function mount() {
-    if (document.querySelector('.dx-top-offers')) return;
+    if (document.querySelector('.dx-top-offers') || !document.body) return;
     var list = OFFERS.slice();
     for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
     list = list.slice(0, 3 + Math.floor(Math.random() * 3));
@@ -800,11 +755,11 @@ pintrk('page');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
-// Static partner sidebar on every page that loads this script: TravelPayouts (marker 699401) and
-// Creative HR Solutions AI automation. Placed in the static right sidebar below.
+
+// Static partner sidebar (TravelPayouts + Creative HR Solutions)
 (function () {
   function mount() {
-    if (document.getElementById('dx-tp-side')) return;
+    if (document.getElementById('dx-tp-side') || !document.body) return;
     var box = document.createElement('aside');
     box.id = 'dx-tp-side';
     box.setAttribute('aria-label', 'Sponsored partners');
@@ -825,13 +780,13 @@ pintrk('page');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
-// Amazon partner rail (tag smlux6738210a-20): Amazon card on every page, plus an Audible free-trial
-// card on Journal, Shop (including tutor listings) and Tickets pages. Placed in the static left sidebar.
+
+// Amazon partner rail
 (function () {
   var AMZ = 'https://www.amazon.com?&linkCode=ll2&tag=smlux6738210a-20&linkId=fc2c1dc089167358f0bceafba1fb78d7&language=en_US&ref_=as_li_ss_tl';
   var AUD = 'https://www.amazon.com/hz/audible/arya/mlp?_encoding=UTF8&purchaseType=STANDARD_MTRIAL&SHOPPING_PORTAL_MODE=AUGMENTED&linkCode=ll2&tag=smlux6738210a-20&linkId=e8094007a5ab2170b3d3253482a29fd2&language=en_US&ref_=as_li_ss_tl';
   function mount() {
-    if (document.getElementById('dx-amz-side')) return;
+    if (document.getElementById('dx-amz-side') || !document.body) return;
     var audible = /^\/(journal|shop|tickets|tutors)(\/|$)/.test(location.pathname);
     var box = document.createElement('aside');
     box.id = 'dx-amz-side';
@@ -855,26 +810,25 @@ pintrk('page');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 
-// Keep buying guidance and sourcing information reachable from existing site pages.
+// Editorial links in footer
 (function () {
   function addEditorialLinks() {
     var footer = document.querySelector('.site-footer .wrap, body > footer');
     if (!footer || footer.querySelector('a[href="/about/"]')) return;
     var links = document.createElement('p');
-    links.innerHTML = '<a href="/about/">About &amp; editorial standards</a>';
+    links.innerHTML = '<a href="/guides/">Buying guides &amp; tools</a> · <a href="/about/">About &amp; editorial standards</a>';
     footer.appendChild(links);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addEditorialLinks);
   else addEditorialLinks();
 })();
 
-// Shared sponsored offers stay in the normal document flow.
+// Shared sponsored offers layout
 (function () {
   function mountJournalRails(postLayout, left, right) {
     var leftRail = postLayout.querySelector(':scope > .post-sidebar-left');
     var rightRail = postLayout.querySelector(':scope > .post-sidebar:not(.post-sidebar-left)');
     if (!leftRail || !rightRail) return false;
-
     function revealRail(rail, shared) {
       var featured = shared.firstElementChild;
       var offers = document.createElement('div');
@@ -884,30 +838,15 @@ pintrk('page');
       rail.setAttribute('aria-label', shared.getAttribute('aria-label'));
       rail.append(featured, offers);
     }
-
     revealRail(leftRail, left);
     revealRail(rightRail, right);
     postLayout.classList.add('journal-post-layout');
     postLayout.append(leftRail, rightRail);
     return true;
   }
-
   function mount() {
     var main = document.querySelector('main');
-    if (!main || document.querySelector('.dx-page-layout')) return;
-    if (!document.getElementById('dx-monarch-css')) {
-      var mcss = document.createElement('style');
-      mcss.id = 'dx-monarch-css';
-      mcss.textContent =
-        '.dx-monarch-card{padding:.9rem;background:linear-gradient(160deg,rgba(49,91,202,.14),rgba(200,152,42,.12));border:1px solid var(--gold)}' +
-        '.dx-monarch-card h3{margin:.15rem 0 .3rem}' +
-        '.dx-monarch-card .dx-mm-benefits{list-style:none;padding:0;margin:.4rem 0;font-size:.78rem;color:var(--muted)}' +
-        '.dx-monarch-card .dx-mm-benefits li{padding-left:1rem;position:relative}' +
-        '.dx-monarch-card .dx-mm-benefits li::before{content:"\\2713";position:absolute;left:0;color:var(--gold)}' +
-        '.dx-monarch-card .btn{display:block;text-align:center;margin-top:.5rem}' +
-        '.dx-monarch-card .dx-mm-note{display:block;margin-top:.45rem;font-size:.68rem;color:var(--muted);text-align:center}';
-      document.head.appendChild(mcss);
-    }
+    if (!main || !main.parentNode || document.querySelector('.dx-page-layout')) return;
     var offers = [
       ['Amazon', '$100 Amazon Gift Card', 'Put your next find on your wish list. Explore this gift card offer and see how to qualify.', 'Explore Amazon offer', 'afflat3d3.com', '30186', '3861243B15C528E8F34A10BE3001932D', '34147'],
       ['Walmart', '$100 Walmart Gift Card', 'Make room for everyday essentials. See the steps and requirements for this gift card offer.', 'Explore Walmart offer', 'afflat3d2.com', '30189', '86F35F35B788929BF6AFDF16FC06BB9E', '34150'],
@@ -951,36 +890,14 @@ pintrk('page');
     if (partners) right.appendChild(partners);
     var partnerCards = document.querySelector('.dx-partner-rails');
     if (partnerCards) left.insertBefore(partnerCards, left.firstChild);
-    // Monarch Money budgeting app — replaces the Monetag partner box. Pinned as the very first
-    // card of the first static sidebar on every page (left rail; on Shop pages, the top of the
-    // merged right rail), ahead of the partner row and the offer cards.
-    var monarch = document.createElement('aside');
-    monarch.className = 'card promo-card side-banner dx-monarch-card';
-    monarch.setAttribute('aria-label', 'Monarch Money budgeting app');
-    monarch.innerHTML =
-      '<span class="eyebrow">Monarch Money · Budgeting</span>' +
-      '<h3>Budget well with Monarch Money</h3>' +
-      '<p class="muted">See every account, budget, goal and subscription in one dashboard — and make every dollar intentional.</p>' +
-      '<ul class="dx-mm-benefits">' +
-        '<li><b>7-day free trial</b> — explore every feature free</li>' +
-        '<li>Then $8/month unless you cancel</li>' +
-        '<li>Budgets, goals, cash flow &amp; net worth in one place</li>' +
-      '</ul>' +
-      '<a class="btn btn-gold" href="https://monarchmoneycreator.sjv.io/NGZyx2" target="_blank" rel="sponsored noopener">Start your free trial &rarr;</a>' +
-      '<small class="dx-mm-note">Sponsored · Cancel before your trial ends to avoid the subscription.</small>';
-    left.insertBefore(monarch, left.firstChild);
-    var journalLayout = /^\/journal\/[^/]+/.test(location.pathname) &&
-      main.querySelector(':scope > .post-layout-3');
+    var journalLayout = /^\/journal\/[^/]+/.test(location.pathname) && main.querySelector(':scope > .post-layout-3');
     if (journalLayout && mountJournalRails(journalLayout, left, right)) return;
-    // Shop pages: categories stay on the left; every sponsored box moves into one right-hand column
-    // so the product grid is not squeezed between three sidebars.
     if (/^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname)) {
       var shopSide = main.querySelector('.shop-layout > aside.sidebar');
       var extras = [];
       if (shopSide) extras = Array.from(shopSide.children).filter(function (el) { return !el.matches('a.side-link, details'); });
       main.querySelectorAll('aside.product-flexjobs, aside.product-temu').forEach(function (el) { el.removeAttribute('style'); extras.push(el); });
       right.prepend.apply(right, extras.concat(Array.from(left.children)));
-      right.prepend(monarch);
       layout.classList.add('dx-shop-page');
       main.parentNode.insertBefore(layout, main);
       layout.append(main, right);
@@ -993,15 +910,9 @@ pintrk('page');
   else mount();
 })();
 
-// AppSumo creator promo — "Publish your product, earn $50". Pinned into the sidebar on every
-// AppSumo item page (and the AppSumo brand page) so shoppers are enticed to list their own
-// product, and shown site-wide where a sidebar exists. Also installs the Awin publisher
-// click-tracking tag so AppSumo/Awin links are attributed. Loaded from the shared script so it
-// runs on every page, whether answered by Netlify or by the Cloudflare Pages copy.
+// AppSumo creator promo + Awin click-tracking tag
 (function () {
   'use strict';
-
-  // Awin publisher click-tracking tag (publisher 2893129).
   if (!document.querySelector('script[src*="dwin2.com/pub.2893129"]')) {
     var tracking = document.createElement('script');
     tracking.src = 'https://www.dwin2.com/pub.2893129.min.js';
@@ -1009,15 +920,11 @@ pintrk('page');
     tracking.setAttribute('data-cfasync', 'false');
     document.head.appendChild(tracking);
   }
-
   function mount() {
-    if (document.querySelector('.dx-appsumo-promo')) return;
+    if (document.querySelector('.dx-appsumo-promo') || !document.body) return;
     var css = document.createElement('style');
-    css.textContent = '.dx-appsumo-side{margin:0 0 1rem}' +
-      '.dx-appsumo-side.dx-appsumo-site{margin:.75rem 1.25rem 0}' +
-      '.dx-appsumo-promo .btn{display:block;text-align:center}';
+    css.textContent = '.dx-appsumo-side{margin:0 0 1rem}.dx-appsumo-side.dx-appsumo-site{margin:.75rem 1.25rem 0}.dx-appsumo-promo .btn{display:block;text-align:center}';
     document.head.appendChild(css);
-
     var card = document.createElement('div');
     card.className = 'card promo-card dx-appsumo-promo';
     card.innerHTML =
@@ -1025,40 +932,28 @@ pintrk('page');
       '<h3>Publish your product, earn $50</h3>' +
       '<p class="muted">List your software on AppSumo and get paid to reach a ready-to-buy audience.</p>' +
       '<a class="btn btn-gold" href="https://appsumo.8odi.net/POy3aj" target="_blank" rel="sponsored noopener">Start on AppSumo →</a>';
-
-    // Every AppSumo item page ships the product sidebar; the AppSumo brand page and the main
-    // shop use the shop sidebar; Journal articles use the post sidebar. Pin the card to the top
-    // of whichever is present so it is the first thing a visitor sees.
     var side = document.querySelector('aside.product-flexjobs') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)');
     if (side) { side.insertBefore(card, side.firstChild); return; }
-
     var box = document.createElement('aside');
     box.className = 'dx-appsumo-side dx-appsumo-site';
     box.setAttribute('aria-label', 'AppSumo creator program');
     box.appendChild(card);
     var anchor = document.querySelector('.partner-strip');
-    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    if (anchor && anchor.parentNode) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
 
-// Hero Wars promo sidebar — a static card promoting the free online game Hero Wars
-// (Awin advertiser 129261, publisher 2893129). It is injected from this shared script so it
-// appears on every page that loads app.js without editing thousands of HTML files. It pins to
-// the top of the site-wide right sidebar, falling back to the page's own sidebar, or, where a
-// page has none, to a self-contained block just below the partner-logo strip.
+// Hero Wars promo sidebar
 (function () {
   'use strict';
-
   var HERO_WARS_URL = 'https://www.awin1.com/cread.php?awinmid=129261&awinaffid=2893129';
-
   function mount() {
-    if (document.querySelector('.dx-herowars-promo')) return;
-
+    if (document.querySelector('.dx-herowars-promo') || !document.body) return;
     var css = document.createElement('style');
     css.textContent =
       '.dx-herowars-promo{padding:.9rem;background:linear-gradient(160deg,rgba(86,59,255,.16),rgba(200,152,42,.10));border:1px solid var(--gold)}' +
@@ -1072,7 +967,6 @@ pintrk('page');
       '.dx-herowars-promo .dx-hw-reward{margin-left:auto;font-weight:700;color:var(--gold-hi);white-space:nowrap}' +
       '.dx-herowars-promo .btn{display:block;text-align:center;margin-top:.5rem}';
     document.head.appendChild(css);
-
     var card = document.createElement('aside');
     card.className = 'card promo-card side-banner dx-herowars-promo';
     card.setAttribute('aria-label', 'Hero Wars free online game');
@@ -1092,39 +986,29 @@ pintrk('page');
         '<li><span class="dx-hw-num">3</span>Create password<span class="dx-hw-reward">Secret Hero</span></li>' +
       '</ol>' +
       '<a class="btn btn-gold" href="' + HERO_WARS_URL + '" target="_blank" rel="sponsored noopener">Sign up &amp; claim reward &rarr;</a>';
-
-    // Pin to the site-wide right sidebar first, then the page's own sidebar, so the card shows
-    // on every page regardless of how that page is laid out.
     var side = document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
       document.querySelector('aside.product-flexjobs');
     if (side) { side.insertBefore(card, side.firstChild); return; }
-
     var box = document.createElement('aside');
     box.className = 'dx-herowars-side';
     box.setAttribute('aria-label', 'Hero Wars free online game');
     box.appendChild(card);
     var anchor = document.querySelector('.partner-strip');
-    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    if (anchor && anchor.parentNode) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
 
-// StoreClaw promo sidebar — a static card promoting StoreClaw's free AI commerce account
-// (Awin advertiser 126991, publisher 2893129). Injected from this shared script so it appears on
-// every page that loads app.js without editing thousands of HTML files. It pins to the top of the
-// site-wide right sidebar, and links both to the offer and to the /free-offers/ hub.
+// StoreClaw promo sidebar
 (function () {
   'use strict';
-
   var STORECLAW_URL = 'https://www.awin1.com/cread.php?awinmid=126991&awinaffid=2893129';
-
   function mount() {
-    if (document.querySelector('.dx-storeclaw-promo')) return;
-
+    if (document.querySelector('.dx-storeclaw-promo') || !document.body) return;
     var css = document.createElement('style');
     css.textContent =
       '.dx-storeclaw-promo{padding:.8rem;background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(56,189,248,.08));border:1px solid #2dd4bf}' +
@@ -1136,7 +1020,6 @@ pintrk('page');
       '.dx-storeclaw-promo .dx-sc-hub{display:block;text-align:center;margin-top:.4rem;font-size:.7rem;color:var(--muted);text-decoration:underline}' +
       '.dx-storeclaw-promo .dx-sc-hub:hover{color:var(--gold-hi)}';
     document.head.appendChild(css);
-
     var card = document.createElement('aside');
     card.className = 'card promo-card side-banner dx-storeclaw-promo';
     card.setAttribute('aria-label', 'StoreClaw free AI commerce account');
@@ -1151,45 +1034,23 @@ pintrk('page');
       '</ul>' +
       '<a class="btn btn-gold" href="' + STORECLAW_URL + '" target="_blank" rel="sponsored nofollow noopener">Create a free account &rarr;</a>' +
       '<a class="dx-sc-hub" href="/free-offers/">More free offers on Dealux &rarr;</a>';
-
     var side = document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
       document.querySelector('aside.product-flexjobs');
     if (side) { side.insertBefore(card, side.firstChild); return; }
-
     var box = document.createElement('aside');
     box.className = 'dx-storeclaw-side';
     box.appendChild(card);
     var anchor = document.querySelector('.partner-strip');
-    if (anchor) anchor.insertAdjacentElement('afterend', box);
+    if (anchor && anchor.parentNode) anchor.insertAdjacentElement('afterend', box);
     else (document.querySelector('main') || document.body).appendChild(box);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
 })();
 
-// Keep the Monarch Money card as the first card of the first static sidebar. The Hero Wars and
-// StoreClaw cards above pin themselves to the top of the right rail after the layout is built,
-// so this final pass re-pins Monarch ahead of them (left rail everywhere; the merged right rail
-// on Shop pages; the Journal article rail keeps it as its featured card).
-(function () {
-  function mount() {
-    var m = document.querySelector('.dx-monarch-card');
-    if (!m || /^\/journal\/[^/]+/.test(location.pathname)) return;
-    var shopPage = /^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname);
-    var side = shopPage ? document.querySelector('.dx-static-right') : document.querySelector('.dx-static-left');
-    if (!side) side = document.querySelector('.dx-static-right') ||
-      document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
-      document.querySelector('.shop-layout > aside.sidebar');
-    if (side && side.firstElementChild !== m) side.insertBefore(m, side.firstChild);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
-})();
-
-// Add "Free Offers" to the main navigation on every page, so the top-level free-offers hub is
-// reachable from anywhere without editing each HTML file.
+// Free Offers nav link
 (function () {
   function mount() {
     var nav = document.querySelector('.main-nav');
@@ -1203,18 +1064,103 @@ pintrk('page');
   else mount();
 })();
 
-// Sidebar polish: condense the sponsored boxes a little and give each one its own accent colour so
-// the columns stay compact and every card stands out. Runs last so it sees the cards injected above.
+// Travel nav & crosslink
+(function () {
+  var navs = document.querySelectorAll('.main-nav');
+  Array.prototype.forEach.call(navs, function (nav) {
+    if (!nav.querySelector('a[href="/travel/"]')) {
+      var link = document.createElement('a'); link.href = '/travel/'; link.textContent = 'Travel';
+      nav.insertBefore(link, nav.firstElementChild);
+    }
+  });
+  if (document.body && document.body.getAttribute('data-page') === 'brands') {
+    var heading = document.querySelector('main h1');
+    if (heading && heading.parentNode) {
+      var section = document.createElement('section');
+      section.className = 'card dx-travel-crosslink';
+      section.innerHTML = '<span class="eyebrow">Travel partners</span><h2>Compare the practical parts of a trip</h2><p class="muted">Airport transfers, eSIMs, stays, parking and experiences from Dealux travel partners.</p><a class="btn btn-gold" href="/travel/">Browse travel listings →</a>';
+      heading.insertAdjacentElement('afterend', section);
+    }
+  }
+})();
+
+// Dealux Travel Desk
 (function () {
   'use strict';
+  if (!document.body || document.body.getAttribute('data-page') !== 'travel') return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (p, c) { if (p === '' || p == null) return ''; try { return Number(p).toLocaleString('en-US', { style: 'currency', currency: c || 'USD' }); } catch (e) { return p + ' ' + c; } };
+  var cats = [['', 'All travel'], ['airport-transfers', 'Airport Transfers'], ['travel-esims', 'Travel eSIMs'], ['vacation-rentals', 'Vacation Rentals'], ['tours-experiences', 'Tours & Experiences'], ['safaris-adventures', 'Safaris & Adventures'], ['airport-parking', 'Airport Parking'], ['accessible-transportation', 'Accessible Transportation']];
+  var advertisers = ['Airport Transfer Portal', 'eSIMania.com - Buy eSIM for International Travel', 'Plan B Rentals', 'Booking Radar', 'Compare Parking Prices UK', 'AML Travel and Tours', 'Cloud of Goods US', 'Turnaa eSIM', 'Willow Parking Ltd'];
+  var form = $('[data-travel-form]'), results = $('[data-travel-results]'), count = $('[data-travel-count]'), more = $('[data-travel-more]'), empty = $('[data-travel-empty]'), indexPromise, records = {}, current = [], shown = 0, pageSize = 24;
+  if (!form || !results) return;
+  function loadIndex() { return indexPromise || (indexPromise = fetch('/data/travel/search-index.json').then(function (r) { return r.ok ? r.json() : []; })); }
+  function loadChunks(items) {
+    var wanted = {}, jobs = [];
+    items.forEach(function (item) { var key = item[1] + '-' + String(item[2]).padStart(3, '0'); if (!wanted[key]) { wanted[key] = 1; jobs.push(fetch('/data/travel/' + key + '.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) { list.forEach(function (v) { records[v[0]] = { id: v[0], category: v[1], name: v[2], advertiser: v[3], destination: v[4], route: v[5], description: v[6], price: v[7], currency: v[8], image: v[9], vehicle: v[10], link: v[11] }; }); })); } });
+    return Promise.all(jobs);
+  }
+  function setupOptions() {
+    var a = $('[data-travel-advertisers]'); if (a) advertisers.forEach(function (name) { a.insertAdjacentHTML('beforeend', '<option>' + esc(name) + '</option>'); });
+    var cur = $('[data-travel-currencies]'); if (cur) ['USD', 'GBP', 'EUR'].forEach(function (currency) { cur.insertAdjacentHTML('beforeend', '<option>' + currency + '</option>'); });
+    var catsEl = $('[data-travel-categories]');
+    if (catsEl) {
+      cats.forEach(function (c) { catsEl.insertAdjacentHTML('beforeend', '<button type="button" data-category="' + c[0] + '" aria-pressed="' + (!c[0] ? 'true' : 'false') + '">' + c[1] + '</button>'); });
+      catsEl.addEventListener('click', function (e) { if (!e.target.matches('button')) return; form.category = e.target.getAttribute('data-category'); Array.prototype.forEach.call(catsEl.children, function (b) { b.setAttribute('aria-pressed', b === e.target ? 'true' : 'false'); }); run(); });
+    }
+  }
+  function card(r) {
+    var price = r.price ? money(r.price, r.currency) : 'View available stays';
+    var label = r.category === 'travel-esims' ? 'Get eSIM' : r.category === 'vacation-rentals' ? 'View stays' : r.category === 'airport-parking' ? 'View parking' : r.category === 'accessible-transportation' ? 'View rental' : r.category === 'tours-experiences' || r.category === 'safaris-adventures' ? 'View experience' : 'Book now';
+    var media = r.image ? '<span class="travel-card-media"><img loading="lazy" decoding="async" src="' + esc(r.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>' : '';
+    return '<article class="card travel-card">' + media + '<div class="travel-card-body"><span class="eyebrow">' + esc(r.advertiser) + '</span>' + (r.route ? '<div class="travel-card-route">' + esc(r.route) + '</div>' : '') + '<h3>' + esc(r.name) + '</h3><p class="travel-card-desc">' + esc(r.description) + '</p><div class="travel-card-meta">' + (r.destination ? '<span>' + esc(r.destination) + '</span>' : '') + (r.vehicle ? '<span>' + esc(r.vehicle) + '</span>' : '') + '</div><div class="travel-card-actions"><strong class="travel-card-price">' + esc(price) + '</strong><a class="btn btn-gold" href="' + esc(r.link) + '" target="_blank" rel="sponsored nofollow noopener">' + label + ' →</a></div></div></article>';
+  }
+  function readFilters() { return { q: (form.q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean), category: form.category || '', advertiser: form.advertiser.value, vehicle: form.vehicle.value.toLowerCase(), currency: form.currency.value, min: Number(form.min.value), max: Number(form.max.value), sort: form.sort.value }; }
+  function run() {
+    var f = readFilters();
+    loadIndex().then(function (index) {
+      var matches = index.filter(function (item) { return (!f.category || item[1] === f.category) && (!f.advertiser || item[3].indexOf(f.advertiser.toLowerCase()) !== -1) && f.q.every(function (word) { return item[3].indexOf(word) !== -1; }); });
+      if (count) count.textContent = matches.length.toLocaleString() + ' listings';
+      var note = $('[data-route-note]'); if (note) note.classList.toggle('hidden', f.category !== 'airport-transfers');
+      var limited = matches.slice(0, 480);
+      loadChunks(limited).then(function () {
+        var items = limited.map(function (item) { return records[item[0]]; }).filter(Boolean).filter(function (r) { return (!f.vehicle || (r.vehicle || '').toLowerCase() === f.vehicle) && (!f.currency || r.currency === f.currency) && (!f.min || (Number(r.price) || 0) >= f.min) && (!f.max || (Number(r.price) || 0) <= f.max); });
+        if (f.sort === 'name') items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        if (f.sort === 'price-asc' || f.sort === 'price-desc') items.sort(function (a, b) { if (a.currency !== b.currency) return a.currency.localeCompare(b.currency); var delta = (Number(a.price) || Infinity) - (Number(b.price) || Infinity); return f.sort === 'price-desc' ? -delta : delta; });
+        current = items; shown = 0; results.innerHTML = '';
+        if (empty) empty.classList.toggle('hidden', !items.length);
+        if (more) more.classList.toggle('hidden', !items.length);
+        renderMore();
+        var vehicles = {}; items.forEach(function (r) { if (r.vehicle) vehicles[r.vehicle] = 1; });
+        var vehicleSelect = $('[data-travel-vehicles]');
+        if (vehicleSelect) {
+          var selected = vehicleSelect.value;
+          vehicleSelect.innerHTML = '<option value="">All types</option>' + Object.keys(vehicles).sort().map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('');
+          vehicleSelect.value = selected;
+        }
+      });
+    }).catch(function () { if (count) count.textContent = 'Travel listings are temporarily unavailable.'; });
+  }
+  function renderMore() { results.insertAdjacentHTML('beforeend', current.slice(shown, shown + pageSize).map(card).join('')); shown += pageSize; if (more) more.classList.toggle('hidden', shown >= current.length); }
+  form.category = '';
+  loadIndex().then(setupOptions).then(run);
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('input', function () { clearTimeout(form._timer); form._timer = setTimeout(run, 180); });
+  if (more) more.addEventListener('click', renderMore);
+  var resetBtn = $('[data-travel-reset]');
+  if (resetBtn) resetBtn.addEventListener('click', function () { form.reset(); form.category = ''; var catsEl = $('[data-travel-categories]'); if (catsEl) Array.prototype.forEach.call(catsEl.children, function (b, i) { b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); }); run(); });
+})();
 
+// Sidebar polish & accent palette
+(function () {
+  'use strict';
   var PALETTE = ['#d4a853', '#2dd4bf', '#60a5fa', '#a78bfa', '#34d399', '#fb923c',
                  '#f472b6', '#f87171', '#38bdf8', '#a3e635', '#fbbf24', '#e879f9'];
-
   function mount() {
+    if (!document.head || !document.body) return;
     var css = document.createElement('style');
     css.textContent =
-      /* Compact the sponsored columns (desktop only, so the stacked mobile layout is untouched). */
       '@media(min-width:1200px){.dx-page-layout{grid-template-columns:200px minmax(0,1fr) 200px}}' +
       '.dx-page-layout{gap:16px}' +
       '.dx-static-side{gap:.7rem}' +
@@ -1229,14 +1175,12 @@ pintrk('page');
       '.post-sidebar h3{font-size:.95rem;line-height:1.3}' +
       '.post-sidebar p{font-size:.82rem;line-height:1.45}' +
       '.post-sidebar .promo-card .btn{padding:.5rem .55rem;font-size:.78rem}' +
-      /* Per-card accent colour. */
       '.dx-tint{border-top:3px solid var(--dx-accent)!important}' +
       '.dx-tint .eyebrow,.dx-tint .dx-tag,.dx-tint .dx-tp-tag,.dx-tint .dx-pc-cta{color:var(--dx-accent)!important}' +
       '.dx-tint .dx-offer-cta,.dx-tint .dx-cta,.dx-tint .dx-tp-cta,' +
         '.dx-tint .btn-gold{background:var(--dx-accent)!important;background-image:none!important;color:#15120c!important}' +
       '.dx-tint .dx-sc-benefits li::before,.dx-tint .dx-hw-benefits li::before{color:var(--dx-accent)!important}';
     document.head.appendChild(css);
-
     var sel = '.dx-static-side .dx-offer-card, .dx-static-side .dx-sc, .dx-static-side .dx-ac, ' +
               '.dx-static-side > .promo-card, .dx-static-side .dx-partner-card, ' +
               '.post-sidebar > .promo-card, .post-sidebar > .card';
