@@ -125,7 +125,7 @@ impactStat('trackImpression');
     pinTrack('checkout', data);
   });
 
-  // ---- Partner logos (Admitad white featured-partner strip) ----
+  // ---- Featured partners strip (Admitad) ----
   var PARTNERS = [
     [['ItaliaRail', 'https://ujhjj.com/g/ca326rdm5vc0d22003ddef1cea9751/', 'italiarail.svg'],
      ['Vagamo', 'https://rthsu.com/g/0lyhuakd0ec0d22003dd6ac117ee14/', 'vagamo.svg'],
