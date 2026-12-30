@@ -653,7 +653,10 @@ pintrk('page');
     css.textContent = '.dx-top-offers{display:flex;flex-direction:column;gap:1rem;margin:0 0 1rem}.dx-top-offers .btn{align-self:flex-start}' +
       '.dx-top-offers.dx-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:1rem 0 1.5rem}';
     document.head.appendChild(css);
-    var side = document.querySelector('.post-sidebar:not(.post-sidebar-left)') || document.querySelector('.shop-layout > aside.sidebar') ||
+    var isJournalArticle = /^\/journal\/[^/]+\/?$/.test(location.pathname);
+    var side = document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
+      (isJournalArticle ? document.querySelector('.post-sidebar-left') : null) ||
+      document.querySelector('.shop-layout > aside.sidebar') ||
       document.querySelector('aside.product-flexjobs');
     if (side) { side.insertBefore(box, side.firstChild); return; }
     var h1 = document.querySelector('main h1');
@@ -733,25 +736,138 @@ pintrk('page');
 
 // Shared sponsored offers stay in the normal document flow.
 (function () {
-  function mountJournalRails(postLayout, left, right) {
-    var leftRail = postLayout.querySelector(':scope > .post-sidebar-left');
-    var rightRail = postLayout.querySelector(':scope > .post-sidebar:not(.post-sidebar-left)');
-    if (!leftRail || !rightRail) return false;
+  function mountJournalChips(main, left, right) {
+    if (!/^\/journal\/[^/]+\/?$/.test(location.pathname)) return false;
+    var layout = main.querySelector(':scope > .post-layout-3, :scope > .post-layout, :scope > .journal-post-layout');
+    var article = (layout && layout.querySelector(':scope > article.post, :scope > .post')) ||
+      main.querySelector(':scope > article.post, :scope > .post') ||
+      main.querySelector('article.post, .post');
+    if (!article) return false;
 
-    function revealRail(rail, shared) {
-      var featured = shared.firstElementChild;
-      var offers = document.createElement('div');
-      offers.className = 'journal-offer-list';
-      offers.append(...rail.children, ...Array.from(shared.children).slice(1));
-      rail.classList.add('dx-static-side');
-      rail.setAttribute('aria-label', shared.getAttribute('aria-label'));
-      rail.append(featured, offers);
+    var cardSelector = '.promo-card, .dx-offer-card, .dx-ac, .dx-sc, .dx-partner-card';
+    var cards = [];
+    function addCards(container) {
+      if (!container) return;
+      var found = [];
+      if (container.matches && container.matches(cardSelector)) found.push(container);
+      Array.prototype.push.apply(found, Array.prototype.slice.call(container.querySelectorAll(cardSelector)));
+      found.forEach(function (card) {
+        var parent = card.parentElement;
+        while (parent && parent !== container.parentElement) {
+          if (parent.matches && parent.matches(cardSelector)) return;
+          parent = parent.parentElement;
+        }
+        if (cards.indexOf(card) === -1) cards.push(card);
+      });
+    }
+    function text(el) {
+      return el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    }
+    function chipLabel(card) {
+      var eyebrow = text(card.querySelector('.eyebrow, .dx-tag, .dx-tp-tag'));
+      var heading = text(card.querySelector('h3'));
+      if (eyebrow && eyebrow !== 'Dealux') return eyebrow;
+      if (heading) return heading.length > 52 ? heading.slice(0, 49).trim() + '…' : heading;
+      return eyebrow || 'Offer';
+    }
+    function chipCategory(card) {
+      var hrefs = Array.prototype.map.call(card.querySelectorAll('a[href]'), function (a) {
+        return a.getAttribute('href') || '';
+      }).join(' ');
+      var source = text(card.querySelector('.eyebrow, .dx-tag, .dx-tp-tag'));
+      if (/\/(exclusive|tools)(\/|\?|$)/i.test(hrefs) ||
+          /\b(admitad|maxbounty|verb data|publisher|affiliate|partner program|ai for business|creators?|digital products?|make money)\b/i.test(source)) return 'indigo';
+      if (/\/journal(\/|\?|$)/i.test(hrefs)) return 'teal';
+      return 'amber';
     }
 
-    revealRail(leftRail, left);
-    revealRail(rightRail, right);
-    postLayout.classList.add('journal-post-layout');
-    postLayout.append(leftRail, rightRail);
+    var staticRails = [];
+    if (layout) Array.prototype.push.apply(staticRails, Array.prototype.slice.call(layout.querySelectorAll(':scope > .post-sidebar')));
+    Array.prototype.push.apply(staticRails, Array.prototype.slice.call(main.querySelectorAll(':scope > .post-sidebar')));
+    staticRails.forEach(addCards);
+    addCards(left);
+    addCards(right);
+    Array.prototype.forEach.call(main.querySelectorAll('.dx-top-offers, #dx-amz-side, #dx-tp-side, .dx-partner-rails'), addCards);
+
+    var bar = document.createElement('aside');
+    bar.className = 'journal-chipbar';
+    bar.setAttribute('aria-label', 'Journal links and offers');
+    var label = document.createElement('span');
+    label.className = 'journal-chipbar-label';
+    label.textContent = 'Journal shortcuts';
+    var row = document.createElement('div');
+    row.className = 'journal-chip-row';
+    var panels = document.createElement('div');
+    panels.className = 'journal-chip-panels';
+
+    var categoryNames = { teal: 'Related reads', amber: 'Deals and comparisons', indigo: 'Tools and exclusives' };
+    var categoryOrder = { teal: 0, indigo: 1, amber: 2 };
+    var items = cards.map(function (card) {
+      return { card: card, category: chipCategory(card), label: chipLabel(card) };
+    }).sort(function (a, b) { return categoryOrder[a.category] - categoryOrder[b.category]; });
+    if (!items.some(function (item) { return item.category === 'teal'; })) {
+      var relatedCard = document.createElement('div');
+      relatedCard.className = 'card promo-card';
+      relatedCard.innerHTML = '<span class="eyebrow">Dealux Journal</span><h3>More buying guides and reviews</h3>' +
+        '<p class="muted">Browse every Dealux Journal article and shopping guide.</p>' +
+        '<a class="btn btn-gold" href="/journal/">Browse all articles →</a>';
+      items.unshift({ card: relatedCard, category: 'teal', label: 'All journal articles' });
+    }
+
+    items.forEach(function (item, i) {
+      var card = item.card;
+      var category = item.category;
+      var panelId = 'journal-chip-panel-' + (i + 1);
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'journal-chip journal-chip--' + category;
+      chip.setAttribute('aria-expanded', 'false');
+      chip.setAttribute('aria-controls', panelId);
+      chip.setAttribute('aria-label', item.label + ' (' + categoryNames[category] + ')');
+      chip.textContent = item.label;
+      chip.title = text(card.querySelector('h3')) || item.label;
+      var panel = document.createElement('div');
+      panel.id = panelId;
+      panel.className = 'journal-chip-panel journal-chip-panel--' + category;
+      panel.hidden = true;
+      panel.appendChild(card);
+      chip.addEventListener('click', function () {
+        var wasOpen = chip.getAttribute('aria-expanded') === 'true';
+        Array.prototype.forEach.call(row.children, function (other) { other.setAttribute('aria-expanded', 'false'); });
+        Array.prototype.forEach.call(panels.children, function (other) { other.hidden = true; });
+        if (!wasOpen) {
+          chip.setAttribute('aria-expanded', 'true');
+          panel.hidden = false;
+        }
+      });
+      row.appendChild(chip);
+      panels.appendChild(panel);
+    });
+
+    bar.append(label, row, panels);
+
+    staticRails.forEach(function (rail) { rail.remove(); });
+    Array.prototype.forEach.call(main.querySelectorAll('.dx-top-offers, #dx-amz-side, #dx-tp-side, .dx-partner-rails'), function (el) {
+      if (!el.contains(article)) el.remove();
+    });
+
+    var sideLeft = document.createElement('aside');
+    sideLeft.className = 'journal-side-rail journal-side-rail-left';
+    sideLeft.setAttribute('aria-label', 'Sponsored offers and tools');
+    var sideRight = document.createElement('aside');
+    sideRight.className = 'journal-side-rail journal-side-rail-right';
+    sideRight.setAttribute('aria-label', 'Sponsored offers');
+    if (layout) {
+      layout.classList.remove('post-layout-3', 'post-layout');
+      layout.classList.add('journal-post-layout');
+      layout.insertBefore(bar, article);
+      layout.append(sideLeft, sideRight);
+    } else {
+      var wrapper = document.createElement('div');
+      wrapper.className = 'journal-post-layout';
+      article.parentNode.insertBefore(wrapper, article);
+      wrapper.append(bar, article, sideLeft, sideRight);
+    }
     return true;
   }
 
@@ -801,9 +917,7 @@ pintrk('page');
     if (partners) right.appendChild(partners);
     var partnerCards = document.querySelector('.dx-partner-rails');
     if (partnerCards) left.insertBefore(partnerCards, left.firstChild);
-    var journalLayout = /^\/journal\/[^/]+/.test(location.pathname) &&
-      main.querySelector(':scope > .post-layout-3');
-    if (journalLayout && mountJournalRails(journalLayout, left, right)) return;
+    if (mountJournalChips(main, left, right)) return;
     // Shop pages: categories stay on the left; every sponsored box moves into one right-hand column
     // so the product grid is not squeezed between three sidebars.
     if (/^\/(shop|brands|digistore24-exclusives)(\/|$)/.test(location.pathname)) {
@@ -844,8 +958,7 @@ pintrk('page');
   function mount() {
     if (document.querySelector('.dx-appsumo-promo')) return;
     var css = document.createElement('style');
-    css.textContent = '.dx-appsumo-side{margin:0 0 1rem}' +
-      '.dx-appsumo-side.dx-appsumo-site{margin:.75rem 1.25rem 0}' +
+    css.textContent = '.dx-appsumo-side{margin:.65rem auto;max-width:22rem}' +
       '.dx-appsumo-promo .btn{display:block;text-align:center}';
     document.head.appendChild(css);
 
@@ -854,14 +967,17 @@ pintrk('page');
     card.innerHTML =
       '<span class="eyebrow">AppSumo · Creators</span>' +
       '<h3>Publish your product, earn $50</h3>' +
-      '<p class="muted">List your software on AppSumo and get paid to reach a ready-to-buy audience.</p>' +
+      '<p class="muted">List your software on AppSumo and reach a ready-to-buy audience.</p>' +
       '<a class="btn btn-gold" href="https://appsumo.8odi.net/POy3aj" target="_blank" rel="sponsored noopener">Start on AppSumo →</a>';
 
     // Every AppSumo item page ships the product sidebar; the AppSumo brand page and the main
     // shop use the shop sidebar; Journal articles use the post sidebar. Pin the card to the top
     // of whichever is present so it is the first thing a visitor sees.
+    var journalRail = document.querySelector('.journal-side-rail-left');
+    if (journalRail) { journalRail.appendChild(card); return; }
     var side = document.querySelector('aside.product-flexjobs') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
+      document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)');
     if (side) { side.insertBefore(card, side.firstChild); return; }
 
@@ -892,16 +1008,15 @@ pintrk('page');
 
     var css = document.createElement('style');
     css.textContent =
-      '.dx-herowars-promo{padding:.9rem;background:linear-gradient(160deg,rgba(86,59,255,.16),rgba(200,152,42,.10));border:1px solid var(--gold)}' +
-      '.dx-herowars-promo h3{margin:.15rem 0 .3rem}' +
-      '.dx-herowars-promo .dx-hw-benefits{list-style:none;padding:0;margin:.4rem 0;font-size:.78rem;color:var(--muted)}' +
-      '.dx-herowars-promo .dx-hw-benefits li{padding-left:1rem;position:relative}' +
+      '.dx-herowars-promo{padding:.55rem .6rem;background:linear-gradient(160deg,rgba(86,59,255,.16),rgba(200,152,42,.10));border:1px solid var(--gold)}' +
+      '.dx-herowars-promo .dx-hw-benefits{list-style:none;padding:0;margin:.2rem 0;font-size:.66rem;color:var(--muted)}' +
+      '.dx-herowars-promo .dx-hw-benefits li{padding-left:.8rem;position:relative}' +
       '.dx-herowars-promo .dx-hw-benefits li::before{content:"\\2713";position:absolute;left:0;color:var(--gold)}' +
-      '.dx-herowars-promo .dx-hw-steps{list-style:none;padding:0;margin:.5rem 0;display:flex;flex-direction:column;gap:.35rem}' +
-      '.dx-herowars-promo .dx-hw-steps li{display:flex;align-items:center;gap:.5rem;font-size:.78rem;line-height:1.3;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem}' +
-      '.dx-herowars-promo .dx-hw-num{flex:0 0 auto;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--gold);color:#1a1206;font-weight:700;font-size:.7rem;display:flex;align-items:center;justify-content:center}' +
+      '.dx-herowars-promo .dx-hw-steps{list-style:none;padding:0;margin:.25rem 0;display:flex;flex-direction:column;gap:.18rem}' +
+      '.dx-herowars-promo .dx-hw-steps li{display:flex;align-items:center;gap:.35rem;font-size:.64rem;line-height:1.25;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.2rem .3rem}' +
+      '.dx-herowars-promo .dx-hw-num{flex:0 0 auto;width:.95rem;height:.95rem;border-radius:50%;background:var(--gold);color:#1a1206;font-weight:700;font-size:.58rem;display:flex;align-items:center;justify-content:center}' +
       '.dx-herowars-promo .dx-hw-reward{margin-left:auto;font-weight:700;color:var(--gold-hi);white-space:nowrap}' +
-      '.dx-herowars-promo .btn{display:block;text-align:center;margin-top:.5rem}';
+      '.dx-herowars-promo .btn{display:block;text-align:center;margin-top:.35rem}';
     document.head.appendChild(css);
 
     var card = document.createElement('aside');
@@ -910,22 +1025,26 @@ pintrk('page');
     card.innerHTML =
       '<span class="eyebrow">Hero Wars &middot; Free online game</span>' +
       '<h3>Play Hero Wars free online</h3>' +
-      '<p class="muted">Hero Wars is a free-to-play fantasy RPG: assemble a team of mighty heroes and battle through an epic story campaign right in your browser.</p>' +
-      '<ul class="dx-hw-benefits">' +
-        '<li>Free to play &mdash; no download required</li>' +
-        '<li>Play instantly online, on desktop or mobile</li>' +
-        '<li>New-player starter rewards to boost your team</li>' +
-      '</ul>' +
-      '<p class="muted"><b>Complete 3 simple tasks &amp; claim your reward</b></p>' +
-      '<ol class="dx-hw-steps">' +
-        '<li><span class="dx-hw-num">1</span>Open the page<span class="dx-hw-reward">100,000 coins</span></li>' +
-        '<li><span class="dx-hw-num">2</span>Enter email<span class="dx-hw-reward">+100 gems</span></li>' +
-        '<li><span class="dx-hw-num">3</span>Create password<span class="dx-hw-reward">Secret Hero</span></li>' +
-      '</ol>' +
+      '<p class="muted">Free-to-play fantasy RPG: build a team and battle through an epic campaign in your browser.</p>' +
+      '<details class="dx-promo-more">' +
+        '<summary>Rewards &amp; how it works</summary>' +
+        '<ul class="dx-hw-benefits">' +
+          '<li>Free to play &mdash; no download required</li>' +
+          '<li>Play instantly online, on desktop or mobile</li>' +
+          '<li>New-player starter rewards to boost your team</li>' +
+        '</ul>' +
+        '<ol class="dx-hw-steps">' +
+          '<li><span class="dx-hw-num">1</span>Open the page<span class="dx-hw-reward">100,000 coins</span></li>' +
+          '<li><span class="dx-hw-num">2</span>Enter email<span class="dx-hw-reward">+100 gems</span></li>' +
+          '<li><span class="dx-hw-num">3</span>Create password<span class="dx-hw-reward">Secret Hero</span></li>' +
+        '</ol>' +
+      '</details>' +
       '<a class="btn btn-gold" href="' + HERO_WARS_URL + '" target="_blank" rel="sponsored noopener">Sign up &amp; claim reward &rarr;</a>';
 
     // Pin to the site-wide right sidebar first, then the page's own sidebar, so the card shows
     // on every page regardless of how that page is laid out.
+    var journalRail = document.querySelector('.journal-side-rail-right');
+    if (journalRail) { journalRail.appendChild(card); return; }
     var side = document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
@@ -958,13 +1077,12 @@ pintrk('page');
 
     var css = document.createElement('style');
     css.textContent =
-      '.dx-storeclaw-promo{padding:.8rem;background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(56,189,248,.08));border:1px solid #2dd4bf}' +
-      '.dx-storeclaw-promo h3{margin:.15rem 0 .3rem}' +
-      '.dx-storeclaw-promo .dx-sc-benefits{list-style:none;padding:0;margin:.4rem 0;font-size:.76rem;color:var(--muted)}' +
-      '.dx-storeclaw-promo .dx-sc-benefits li{padding-left:1rem;position:relative}' +
+      '.dx-storeclaw-promo{padding:.55rem .6rem;background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(56,189,248,.08));border:1px solid #2dd4bf}' +
+      '.dx-storeclaw-promo .dx-sc-benefits{list-style:none;padding:0;margin:.2rem 0;font-size:.66rem;color:var(--muted)}' +
+      '.dx-storeclaw-promo .dx-sc-benefits li{padding-left:.8rem;position:relative}' +
       '.dx-storeclaw-promo .dx-sc-benefits li::before{content:"\\2713";position:absolute;left:0;color:#2dd4bf}' +
-      '.dx-storeclaw-promo .btn{display:block;text-align:center;margin-top:.5rem}' +
-      '.dx-storeclaw-promo .dx-sc-hub{display:block;text-align:center;margin-top:.4rem;font-size:.7rem;color:var(--muted);text-decoration:underline}' +
+      '.dx-storeclaw-promo .btn{display:block;text-align:center;margin-top:.35rem}' +
+      '.dx-storeclaw-promo .dx-sc-hub{display:block;text-align:center;margin-top:.28rem;font-size:.64rem;color:var(--muted);text-decoration:underline}' +
       '.dx-storeclaw-promo .dx-sc-hub:hover{color:var(--gold-hi)}';
     document.head.appendChild(css);
 
@@ -973,16 +1091,21 @@ pintrk('page');
     card.setAttribute('aria-label', 'StoreClaw free AI commerce account');
     card.innerHTML =
       '<span class="eyebrow">StoreClaw &middot; Free AI for commerce</span>' +
-      '<h3>Run your online store with <b>free AI credits</b></h3>' +
-      '<p class="muted">StoreClaw is an AI-powered commerce platform that helps online merchants automate operations and grow across Shopify, Amazon, WooCommerce, TikTok Shop, eBay and more.</p>' +
-      '<ul class="dx-sc-benefits">' +
-        '<li>300 free AI credits when you sign up</li>' +
-        '<li>50 daily credits on the Free plan</li>' +
-        '<li>No credit card needed to start</li>' +
-      '</ul>' +
+      '<h3>Free AI credits for your online store</h3>' +
+      '<p class="muted">Automate operations and grow across Shopify, Amazon, WooCommerce, TikTok Shop and more.</p>' +
+      '<details class="dx-promo-more">' +
+        '<summary>What you get</summary>' +
+        '<ul class="dx-sc-benefits">' +
+          '<li>300 free AI credits when you sign up</li>' +
+          '<li>50 daily credits on the Free plan</li>' +
+          '<li>No credit card needed to start</li>' +
+        '</ul>' +
+      '</details>' +
       '<a class="btn btn-gold" href="' + STORECLAW_URL + '" target="_blank" rel="sponsored nofollow noopener">Create a free account &rarr;</a>' +
       '<a class="dx-sc-hub" href="/free-offers/">More free offers on Dealux &rarr;</a>';
 
+    var journalRail = document.querySelector('.journal-side-rail-left');
+    if (journalRail) { journalRail.appendChild(card); return; }
     var side = document.querySelector('.dx-static-right') ||
       document.querySelector('.post-sidebar:not(.post-sidebar-left)') ||
       document.querySelector('.shop-layout > aside.sidebar') ||
