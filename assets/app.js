@@ -116,7 +116,7 @@ pintrk('page');
      ['ExpressVPN', 'https://ziejy.com/g/4raik6r0sqc0d22003dd954d043f6e/', 'expressvpn.svg']],
     [['JustFashionNow', 'https://rzekl.com/g/kmcoj56juvc0d22003dd608cdf386b/', 'justfashionnow.png'],
      ['Ticombo', 'https://zmgig.com/g/hn23xca4o8c0d22003ddbcf92d8d7a/', 'ticombo.svg'],
-     ['Monarch Money', 'https://monarchmoneycreator.sjv.io/NGZyx2', 'monarch money.svg'],
+     ['Monarch Money', 'https://monarchmoneycreator.sjv.io/NGZyx2', 'monarch.png'],
      ['Noracora', 'https://qwpeg.com/c/of8pqgktr2c0d22003ddc8dbeb8f0d/', 'noracora.png'],
      ['Gshopper', 'https://bywiola.com/c/nx2yncwth6c0d22003ddd497214fca/', 'gshopper.svg']],
     [['ASAP Tickets', 'https://yknhc.com/c/lv8vbf9a4ec0d22003ddf5f67e30af/', 'asaptickets.svg'],
