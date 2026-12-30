@@ -1,5 +1,5 @@
 // Cloudflare Pages middleware: edge-caches the HTML that Functions produce, so repeat visits to
-// /shop/<product>, /tickets/<event> and the forwarded sections are answered from Cloudflare's cache
+// /shop/<product> and the forwarded sections are answered from Cloudflare's cache
 // instead of re-reading large data shards or fetching from Netlify again. This keeps CPU time and
 // outbound requests (what Cloudflare's paid plan bills on) low. Netlify API calls (/.netlify/*),
 // non-GET requests and personalised responses (cookies) are never cached.

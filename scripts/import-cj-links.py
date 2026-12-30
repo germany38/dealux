@@ -199,7 +199,7 @@ def main(csv_path):
         shards[shard_of(it['slug'])][it['slug']] = it['rec']
     for n, data in shards.items():
         write_json(f'data/img/{n}.json', data)
-    for path in ('data/products.txt', 'products.txt'):
+    for path in ('data/products.txt',):
         with open(path, 'a', encoding='utf-8') as f:
             f.write(''.join(i['slug'] + '\n' for i in items))
 

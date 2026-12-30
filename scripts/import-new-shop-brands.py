@@ -233,11 +233,6 @@ def main():
     sidebar_links()
     articles = journal_articles(rows)
     sitemaps(by_brand, articles)
-    # Drop the legacy duplicate catalogue's Digistore24 lines as well.
-    legacy = Path('products.txt')
-    if legacy.exists():
-        kept = [l for l in legacy.read_text(encoding='utf-8', errors='ignore').splitlines() if 'digistore' not in l.lower()]
-        legacy.write_text('\n'.join(kept) + '\n', encoding='utf-8')
     print(f'{sum(len(v) for v in by_brand.values()):,} products, {len(by_brand)} brands, {len(articles)} articles')
 
 

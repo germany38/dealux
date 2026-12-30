@@ -74,6 +74,64 @@
      ['Vodafone CZ', 'https://flcoz.com/g/7v9ajpmwz2c0d22003dd14b1736132/', 'vodafone.svg'],
      ['PDFFiller', 'https://bednari.com/g/ml1y8ck0k7c0d22003ddab072b2ee3/', 'pdffiller.svg'],
      ['Chicco', 'https://dorinebeaumont.com/g/407f9c2a7ac0d22003dd1fffad291b/', 'chicco.svg']]
+     ['Answear Ukraine', 'https://hxbok.com/g/h29o15jdr6c0d22023dda76d99edd2/', 'answear.svg'],
+     ['Touch Ukraine', 'https://wbbsv.com/g/ynys1f2mjpc0d22023dd0e81904d8b/', 'touch.svg'],
+     ['Intertop Ukraine', 'https://dkfrh.com/g/aaj1enr23tc0d22023ddb9f189b651/', 'intertop.svg'],
+     ['Repjegy Hungary', 'https://zallj.com/g/o5xydq5rnpc0d22023dd3fe229b7dc/', 'repjegy.svg']],
+    [['Whirlpool Mexico', 'https://rzekl.com/g/hkjqq2fi8qc0d22023dd82ed2bb6aa/', 'whirlpool.svg'],
+     ['Budinok Igrashok', 'https://gndrz.com/g/1xuxd52d9oc0d22023dd2165fe5e9d/', 'budinok-igrashok.svg'],
+     ['Redmagic', 'https://yyczo.com/g/qmttmvxh1uc0d22023dd56637026d8/', 'redmagic.svg'],
+     ['Eurowings', 'https://codeaven.com/g/zrwntqeht4c0d22023dd3cffcf918a/', 'eurowings.svg'],
+     ['Alibaba', 'https://rzekl.com/g/pm1aev55clc0d22023dd219aa26f6f/', 'alibaba.png'],
+     ['Monarch Money', 'https://monarchmoneycreator.sjv.io/NGZyx2', 'monarch.png']],
+    [['Notta AI', 'https://ypetp.com/g/7gbdp8tyguc0d22003ddf50bb56640/', 'notta.svg'],
+     ['Kicks Crew', 'https://dkfrh.com/g/mecn64hou7c0d22023dd1910db6aa6/', 'kickscrew.svg'],
+     ['Geekbuying', 'https://bywiola.com/g/78tuvzaw8kc0d22023dd0267b86f6e/', 'geekbuying.svg'],
+     ['Shopee Mexico', 'https://zallj.com/g/qy94wfbelwc0d22023dd6e79f7c2cd/', 'shopee.svg'],
+     ['Italo Jewelry', 'https://ad.admitad.com/g/l926tcw2smc0d22023dd87e51e1a66/', 'italo-jewelry.png'],
+     ['iCases Ukraine', 'https://ypetp.com/g/wqd2fqy91hc0d22023dd58f5722f30/', 'icases.svg']],
+    [['Sunsky', 'https://dorinebeaumont.com/g/7npkd4cs1ic0d22023dd869a299fda/', 'sunsky.png'],
+     ['DocHub', 'https://lsuix.com/g/fsbaa03yh2c0d22023dd6dd72211ce/', 'dochub.svg'],
+     ['PriceTravel MX', 'https://ogsib.com/g/z4cgp2zr4dc0d22023dd309f617b02/', 'pricetravel.svg'],
+     ['Samsonite MX', 'https://xmknb.com/g/cj6zaw6m9pc0d22023dda68f2598b9/', 'samsonite.svg'],
+     ['TravelKing PL', 'https://vxrlm.com/g/dquwu4q32hc0d22023dd7eaf385c59/', 'travelking.svg'],
+     ['ChicMe', 'https://rzekl.com/g/gf807z8tarc0d22023dd312b8f391a/', 'chicme.png']],
+    [['TTGO E-bike', 'https://dkfrh.com/g/nz4081dh12c0d22003ddd0a9902774/', 'ttgo.svg'],
+     ['HyperHost', 'https://rcpsj.com/g/4y24lnxl7fc0d22023dd7f67b8171e/', 'hyperhost.svg'],
+     ['Govee', 'https://rthsu.com/g/yzzx0gmxy0c0d22023dd3791d3d079/', 'govee.png'],
+     ['Hidemyname VPN', 'https://codeaven.com/g/d6ig17yj38c0d22023ddcfba9fca8a/', 'hidemyname.svg'],
+     ['DelSol Woolworth MX', 'https://rthsu.com/g/d59il9migtc0d22023dd20bedc2379/', 'delsol-woolworth.svg'],
+     ['Nubia', 'https://ziejy.com/g/lh3bbik9lyc0d22023dde62ca5e32f/', 'nubia.svg']],
+    [['NordPass', 'https://rkdro.com/g/mx19yq7dtcc0d22023dd410fff306a/', 'nordpass.svg'],
+     ['Vegas.com', 'https://naiawork.com/g/7z8rbci6j9c0d22023dd2a35947101/', 'vegas.svg'],
+     ['Homestyler', 'https://cafxq.com/g/swlngq9rrzc0d22023dd28a65238d7/', 'homestyler.svg'],
+     ['TurboVPN', 'https://grfpr.com/g/exe221unkpc0d22023ddddf84d4c0b/', 'turbovpn.png'],
+     ['StyleWe', 'https://codeaven.com/g/r9ybpohdxoc0d22023dd806f4427c0/', 'stylewe.svg'],
+     ['ExpressVPN', 'https://ziejy.com/g/4raik6r0sqc0d22023dd954d043f6e/', 'expressvpn.svg']],
+    [['JustFashionNow', 'https://rzekl.com/g/kmcoj56juvc0d22003dd608cdf386b/', 'justfashionnow.png'],
+     ['Ticombo', 'https://zmgig.com/g/hn23xca4o8c0d22023ddbcf92d8d7a/', 'ticombo.svg'],
+     ['Preply', 'https://ziejy.com/g/ylt8z8it3wc0d22003dd617dfee0c4/', 'preply.svg'],
+     ['Noracora', 'https://qwpeg.com/g/of8pqgktr2c0d22023ddc8dbeb8f0d/', 'noracora.png'],
+     ['Gshopper', 'https://bywiola.com/g/nx2yncwth6c0d22023ddd497214fca/', 'gshopper.svg']],
+    [['ASAP Tickets', 'https://yknhc.com/g/lv8vbf9a4ec0d22023ddf5f67e30af/', 'asaptickets.svg'],
+     ['Fiverr', 'https://twnfz.com/g/oqcmadzidpc0d22023ddacbbb3152e/', 'fiverr.svg'],
+     ['italki', 'https://xcdus.com/g/cp8w1bohgmc0d22023dd0dfa1a7923/', 'italki.svg'],
+     ['Wondershare', 'https://kjuzv.com/g/8u3trxihmwc0d22023ddef655e4ac9/', 'wondershare.svg'],
+     ['Where Winds Meet', 'https://dkfrh.com/g/z3fio3onjnc0d22023dd6b43c76185/', 'where-winds-meet.png'],
+     ['Tiqets', 'https://ad.admitad.com/g/rq0x895xioc0d22023dd0a1126e84f/', 'tiqets.svg']],
+    [['Multilogin', 'https://kpwfp.com/g/jcy22p74gec0d22023dd40e692d5b7/', 'multilogin.svg'],
+     ['Spartoo', 'https://tsygg.com/g/hhw513jc2uc0d22003dd266cbebcee/', 'spartoo.svg'],
+     ['HoraCredit', 'https://rzekl.com/g/hnimhgl6y7c0d22023dd527fa9a677/', 'horacredit.svg'],
+     ['PureVPN', 'https://plrvq.com/g/ayvzzawv40c0d22023dddd63dd688c/', 'purevpn.svg'],
+     ['Corsair', 'https://ntzgd.com/g/hpl2levo9fc0d22023dd45cfa0a3aa/', 'corsair.svg'],
+     ['Thordata', 'https://heqgr.com/g/io8l389mo3c0d22023ddfe5733b304/', 'thordata.svg']],
+    [['Qustodio', 'https://zejcl.com/g/zgsaevrb3ac0d22023dd2411861ed1/', 'qustodio.svg'],
+     ['Camp David', 'https://xqjeo.com/g/t39rzrme55c0d22023dd5474323be3/', 'camp-david.svg'],
+     ['ZenHotels', 'https://qwpeg.com/g/qpi6kwbvr0c0d22023dd2f6f9b0ac2/', 'zenhotels.svg'],
+     ['ScholarshipOwl', 'https://qbzdl.com/g/ogqgc2llx6c0d22023dd59543aadb7/', 'scholarshipowl.svg'],
+     ['Vodafone CZ', 'https://flcoz.com/g/7v9ajpmwz2c0d22023dd14b1736132/', 'vodafone.svg'],
+     ['PDFFiller', 'https://bednari.com/g/ml1y8ck0k7c0d22023ddab072b2ee3/', 'pdffiller.svg'],
+     ['Chicco', 'https://dorinebeaumont.com/g/407f9c2a7ac0d22023dd1fffad291b/', 'chicco.svg']]
   ];
   // Displayed in rows of 12; extras start their own row.
   var ALL_PARTNERS = [].concat.apply([], PARTNERS), PARTNER_ROWS = [];
@@ -93,7 +151,8 @@
 
   // ---- Partner site: Teachers Pay Teachers card, pinned top-left on wide
   // screens and shown as a slim banner under the header on narrow ones. ----
-  $('.partner-strip').insertAdjacentHTML('afterend',
+  var stripEl = $('.partner-strip');
+  if (stripEl) stripEl.insertAdjacentHTML('afterend',
     '<aside class="tpt-side" aria-label="Partner site">' +
       '<span class="eyebrow">Partner site</span>' +
       '<strong>Teachers Pay Teachers</strong>' +
@@ -120,10 +179,20 @@
   var IMG_SHARDS = 64, shards = {};
   function shardOf(slug) { var h = 5381; for (var i = 0; i < slug.length; i++) h = ((h * 33) ^ slug.charCodeAt(i)) >>> 0; return h % IMG_SHARDS; }
   // Product record: [name, price, currency, brand, image, affiliate link]
+  // awin- slugs resolve through the Awin overlays (awin2 holds the newest
+  // imports and wins over awin), everything else through the legacy shards.
   function detailsFor(slug) {
     var n = shardOf(slug);
-    shards[n] = shards[n] || fetch('/data/img/' + n + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
-    return shards[n].then(function (map) { return map[slug] || ['', '', '', '', '', '']; });
+    function load(path) {
+      shards[path] = shards[path] || fetch('/data/' + path + '.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+      return shards[path];
+    }
+    function legacy() { return load('img/' + n).then(function (map) { return map[slug] || ['', '', '', '', '', '']; }); }
+    if (slug.indexOf('awin-') !== 0) return legacy();
+    return load('awin2/' + n).then(function (map) {
+      if (map[slug]) return map[slug];
+      return load('awin/' + n).then(function (map) { return map[slug] || legacy(); });
+    });
   }
   function money(price, currency) {
     if (!price) return '';
@@ -150,9 +219,14 @@
   var tokens = function (q) { return slugify(q || '').split('-').filter(Boolean); };
 
   // ---- Shop: client-side search over the static product index ----
+  // The index ships as two shard files so no single asset exceeds Cloudflare Pages'
+  // 25 MiB per-file limit; fetch both and concatenate.
+  var PRODUCTS_SHARDS = ['/data/products-1.txt', '/data/products-2.txt'];
   var productsPromise;
   function loadProducts() {
-    productsPromise = productsPromise || fetch('/data/products.txt').then(function (r) { return r.text(); }).then(function (t) { return t.split('\n').filter(Boolean); });
+    productsPromise = productsPromise || Promise.all(PRODUCTS_SHARDS.map(function (s) {
+      return fetch(s).then(function (r) { return r.text(); });
+    })).then(function (parts) { return parts.join('').split('\n').filter(Boolean); });
     return productsPromise;
   }
   var brandsPromise;
@@ -161,6 +235,22 @@
       return list.map(function (b) { return { name: b[0], link: b[1], slug: slugify(b[0]) }; }).sort(function (a, b) { return b.slug.length - a.slug.length; });
     });
     return brandsPromise;
+  }
+  // Brand slug -> [journal article slug, exclusive PDF category, PDF label,
+  // brand affiliate link]. Built by scripts/shop_brand_ctas.py so shop pages
+  // can link the brand's Journal guide, its own affiliate link and its most
+  // applicable Exclusive PDF download without rewriting static pages.
+  var brandShopPromise;
+  function loadBrandShop() {
+    brandShopPromise = brandShopPromise || fetch('/data/brand-shop.json').then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    return brandShopPromise;
+  }
+  function brandCta(name, entry) {
+    var buttons = '';
+    if (entry[0]) buttons += '<a class="btn btn-dark" href="/journal/' + encodeURIComponent(entry[0]) + '/">Read our ' + esc(name) + ' guide →</a>';
+    if (entry[3]) buttons += '<a class="btn btn-gold" href="' + esc(entry[3]) + '" target="_blank" rel="sponsored nofollow noopener">Visit ' + esc(name) + ' →</a>';
+    if (entry[1]) buttons += '<a class="btn btn-gold" href="/exclusive/?category=' + encodeURIComponent(entry[1]) + '">Get the ' + esc(entry[2]) + ' PDF →</a>';
+    return buttons ? '<div class="dx-brand-cta dx-cta-top">' + buttons + '</div>' : '';
   }
 
   if (page === 'shop') {
@@ -171,6 +261,18 @@
     var listUrl = results.getAttribute('data-list');
     var source = listUrl ? fetch(listUrl).then(function (r) { return r.json(); }) : null;
     form.q.value = params.get('q') || '';
+    // Brand landing pages: the brand's Journal guide sits on top of its own
+    // affiliate outbound link and the most applicable Exclusive PDF download.
+    var brandMatch = (listUrl || '').match(/brand-([a-z0-9-]+)\.json/);
+    if (brandMatch) {
+      loadBrandShop().then(function (map) {
+        var entry = map[brandMatch[1]];
+        var brandForm = $('.filter-bar');
+        if (!entry || !brandForm || $('.dx-brand-cta', brandForm.parentNode)) return;
+        var buttons = brandCta(titleCase(brandMatch[1].replace(/-/g, ' ')), entry);
+        if (buttons) brandForm.insertAdjacentHTML('beforebegin', buttons);
+      });
+    }
     var run = function () {
       (source || loadProducts()).then(function (all) {
         var q = tokens(form.q.value);
@@ -198,7 +300,9 @@
     $('[data-product] img[data-img-slug]').setAttribute('data-img-slug', slug);
     fillImages($('[data-product]'));
     var link = $('[data-product-link]');
+    var record = [];
     detailsFor(slug).then(function (d) {
+      record = d;
       if (d[0]) { $('[data-product-name]').textContent = d[0]; document.title = d[0] + ' — Dealux'; }
       $('[data-product-brand]').textContent = [money(d[1], d[2]), d[3] && 'by ' + d[3]].filter(Boolean).join(' · ');
       if (d[5]) {
@@ -223,6 +327,16 @@
       });
     }).then(function () {
       link.classList.remove('hidden');
+      // The brand's Journal guide sits on top of the brand's own affiliate
+      // outbound link, with the most applicable Exclusive PDF underneath.
+      loadBrandShop().then(function (map) {
+        var entry = map[slugify(record[3] || '')];
+        if (!entry) return;
+        if (entry[0]) link.insertAdjacentHTML('beforebegin',
+          '<a class="btn btn-dark" href="/journal/' + encodeURIComponent(entry[0]) + '/">Read our ' + esc(record[3]) + ' guide →</a>');
+        if (entry[1]) link.insertAdjacentHTML('afterend',
+          '<a class="btn btn-gold" href="/exclusive/?category=' + encodeURIComponent(entry[1]) + '">Get the ' + esc(entry[2]) + ' PDF →</a>');
+      });
     });
   }
 
@@ -387,3 +501,80 @@
   }
 })();
 // === END OF DEALUX SITE-WIDE PROMO SIDEBAR ===
+
+// Keep the new travel desk visible in the existing shared navigation without
+// duplicating edits across the site's many generated/static HTML pages.
+(function () {
+  var navs = document.querySelectorAll('.main-nav');
+  Array.prototype.forEach.call(navs, function (nav) {
+    if (!nav.querySelector('a[href="/travel/"]')) {
+      var link = document.createElement('a'); link.href = '/travel/'; link.textContent = 'Travel';
+      nav.insertBefore(link, nav.firstElementChild);
+    }
+  });
+  if (document.body.getAttribute('data-page') === 'brands') {
+    var heading = document.querySelector('main h1');
+    if (heading) {
+      var section = document.createElement('section');
+      section.className = 'card dx-travel-crosslink';
+      section.innerHTML = '<span class="eyebrow">Travel partners</span><h2>Compare the practical parts of a trip</h2><p class="muted">Airport transfers, eSIMs, stays, parking and experiences from Dealux travel partners.</p><a class="btn btn-gold" href="/travel/">Browse travel listings →</a>';
+      heading.insertAdjacentElement('afterend', section);
+    }
+  }
+})();
+
+// === DEALUX TRAVEL DESK ===
+(function () {
+  'use strict';
+  if (document.body.getAttribute('data-page') !== 'travel') return;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (p, c) { if (p === '' || p == null) return ''; try { return Number(p).toLocaleString('en-US', { style: 'currency', currency: c || 'USD' }); } catch (e) { return p + ' ' + c; } };
+  var cats = [['', 'All travel'], ['airport-transfers', 'Airport Transfers'], ['travel-esims', 'Travel eSIMs'], ['vacation-rentals', 'Vacation Rentals'], ['tours-experiences', 'Tours & Experiences'], ['safaris-adventures', 'Safaris & Adventures'], ['airport-parking', 'Airport Parking'], ['accessible-transportation', 'Accessible Transportation']];
+  var advertisers = ['Airport Transfer Portal', 'eSIMania.com - Buy eSIM for International Travel', 'Plan B Rentals', 'Booking Radar', 'Compare Parking Prices UK', 'AML Travel and Tours', 'Cloud of Goods US', 'Turnaa eSIM', 'Willow Parking Ltd'];
+  var form = $('[data-travel-form]'), results = $('[data-travel-results]'), count = $('[data-travel-count]'), more = $('[data-travel-more]'), empty = $('[data-travel-empty]'), indexPromise, records = {}, current = [], shown = 0, pageSize = 24;
+  function loadIndex() { return indexPromise || (indexPromise = fetch('/data/travel/search-index.json').then(function (r) { return r.json(); })); }
+  function loadChunks(items) {
+    var wanted = {}, jobs = [];
+    items.forEach(function (item) { var key = item[1] + '-' + String(item[2]).padStart(3, '0'); if (!wanted[key]) { wanted[key] = 1; jobs.push(fetch('/data/travel/' + key + '.json').then(function (r) { return r.json(); }).then(function (list) { list.forEach(function (v) { records[v[0]] = { id: v[0], category: v[1], name: v[2], advertiser: v[3], destination: v[4], route: v[5], description: v[6], price: v[7], currency: v[8], image: v[9], vehicle: v[10], link: v[11] }; }); })); } });
+    return Promise.all(jobs);
+  }
+  function setupOptions(index) {
+    var a = $('[data-travel-advertisers]'); advertisers.forEach(function (name) { a.insertAdjacentHTML('beforeend', '<option>' + esc(name) + '</option>'); });
+    ['USD', 'GBP', 'EUR'].forEach(function (currency) { $('[data-travel-currencies]').insertAdjacentHTML('beforeend', '<option>' + currency + '</option>'); });
+    var catsEl = $('[data-travel-categories]'); cats.forEach(function (c) { catsEl.insertAdjacentHTML('beforeend', '<button type="button" data-category="' + c[0] + '" aria-pressed="' + (!c[0] ? 'true' : 'false') + '">' + c[1] + '</button>'); });
+    catsEl.addEventListener('click', function (e) { if (!e.target.matches('button')) return; form.category = e.target.getAttribute('data-category'); Array.prototype.forEach.call(catsEl.children, function (b) { b.setAttribute('aria-pressed', b === e.target ? 'true' : 'false'); }); run(); });
+  }
+  function card(r) {
+    var price = r.price ? money(r.price, r.currency) : 'View available stays';
+    var label = r.category === 'travel-esims' ? 'Get eSIM' : r.category === 'vacation-rentals' ? 'View stays' : r.category === 'airport-parking' ? 'View parking' : r.category === 'accessible-transportation' ? 'View rental' : r.category === 'tours-experiences' || r.category === 'safaris-adventures' ? 'View experience' : 'Book now';
+    var media = r.image ? '<span class="travel-card-media"><img loading="lazy" decoding="async" src="' + esc(r.image) + '" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>' : '';
+    return '<article class="card travel-card">' + media + '<div class="travel-card-body"><span class="eyebrow">' + esc(r.advertiser) + '</span>' + (r.route ? '<div class="travel-card-route">' + esc(r.route) + '</div>' : '') + '<h3>' + esc(r.name) + '</h3><p class="travel-card-desc">' + esc(r.description) + '</p><div class="travel-card-meta">' + (r.destination ? '<span>' + esc(r.destination) + '</span>' : '') + (r.vehicle ? '<span>' + esc(r.vehicle) + '</span>' : '') + '</div><div class="travel-card-actions"><strong class="travel-card-price">' + esc(price) + '</strong><a class="btn btn-gold" href="' + esc(r.link) + '" target="_blank" rel="sponsored nofollow noopener">' + label + ' →</a></div></div></article>';
+  }
+  function readFilters() { return { q: (form.q.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean), category: form.category || '', advertiser: form.advertiser.value, vehicle: form.vehicle.value.toLowerCase(), currency: form.currency.value, min: Number(form.min.value), max: Number(form.max.value), sort: form.sort.value }; }
+  function run() {
+    var f = readFilters();
+    loadIndex().then(function (index) {
+      var matches = index.filter(function (item) { return (!f.category || item[1] === f.category) && (!f.advertiser || item[3].indexOf(f.advertiser.toLowerCase()) !== -1) && f.q.every(function (word) { return item[3].indexOf(word) !== -1; }); });
+      count.textContent = matches.length.toLocaleString() + ' listings';
+      var note = $('[data-route-note]'); note.classList.toggle('hidden', f.category !== 'airport-transfers');
+      // Keep the default browse light. A query or filter narrows the chunk set before details load.
+      var limited = matches.slice(0, 480);
+      loadChunks(limited).then(function () {
+        var items = limited.map(function (item) { return records[item[0]]; }).filter(Boolean).filter(function (r) { return (!f.vehicle || (r.vehicle || '').toLowerCase() === f.vehicle) && (!f.currency || r.currency === f.currency) && (!f.min || (Number(r.price) || 0) >= f.min) && (!f.max || (Number(r.price) || 0) <= f.max); });
+        if (f.sort === 'name') items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        if (f.sort === 'price-asc' || f.sort === 'price-desc') items.sort(function (a, b) { if (a.currency !== b.currency) return a.currency.localeCompare(b.currency); var delta = (Number(a.price) || Infinity) - (Number(b.price) || Infinity); return f.sort === 'price-desc' ? -delta : delta; });
+        current = items; shown = 0; results.innerHTML = ''; empty.classList.toggle('hidden', !items.length); more.classList.toggle('hidden', !items.length); renderMore();
+        var vehicles = {}; items.forEach(function (r) { if (r.vehicle) vehicles[r.vehicle] = 1; });
+        var vehicleSelect = $('[data-travel-vehicles]'), selected = vehicleSelect.value; vehicleSelect.innerHTML = '<option value="">All types</option>' + Object.keys(vehicles).sort().map(function (v) { return '<option>' + esc(v) + '</option>'; }).join(''); vehicleSelect.value = selected;
+      });
+    }).catch(function () { count.textContent = 'Travel listings are temporarily unavailable.'; });
+  }
+  function renderMore() { results.insertAdjacentHTML('beforeend', current.slice(shown, shown + pageSize).map(card).join('')); shown += pageSize; more.classList.toggle('hidden', shown >= current.length); }
+  form.category = '';
+  loadIndex().then(setupOptions).then(run);
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  form.addEventListener('input', function () { clearTimeout(form._timer); form._timer = setTimeout(run, 180); });
+  $('[data-travel-more]').addEventListener('click', renderMore);
+  $('[data-travel-reset]').addEventListener('click', function () { form.reset(); form.category = ''; Array.prototype.forEach.call($('[data-travel-categories]').children, function (b, i) { b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); }); run(); });
+})();

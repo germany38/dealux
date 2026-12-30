@@ -54,7 +54,7 @@ CATEGORY_ORDER = [
 NAV = ('<a href="/free-offers/">Free Offers</a><a href="/shop/">Shop</a>'
        '<a href="/exclusive/">Exclusives</a><a href="/deals/">Deals</a>'
        '<a href="/brands/">Brands</a><a href="/journal/">Journal</a>'
-       '<a href="/jobs/">Jobs</a><a href="/tickets/">Tickets</a>')
+       '<a href="/jobs/">Jobs</a>')
 
 e = lambda s: html.escape(s or '', quote=True)
 
@@ -101,7 +101,7 @@ def shell(body, nav_extra=''):
 {body}
 <footer class="site-footer">
   <div class="wrap">
-    <p><a href="/free-offers/">Free offers</a> · <a href="/guides/">Buying guides</a> · <a href="/about/">About &amp; editorial standards</a> · <a href="/legal">Privacy &amp; terms</a></p>
+    <p><a href="/free-offers/">Free offers</a> · <a href="/about/">About &amp; editorial standards</a> · <a href="/legal">Privacy &amp; terms</a></p>
     <p>© 2026 Dealux. Some links are affiliate links; we may earn a commission at no cost to you.</p>
   </div>
 </footer>

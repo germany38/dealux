@@ -2,11 +2,25 @@
   publish = "."
   command = ""
 
-# Old /tickets/<event-slug-id> URLs render through the static event page.
+# The tickets section (and the retired /guide/ and /tools/ sections) were removed,
+# so their old URLs are gone: serve an explicit 404 instead of falling back.
 [[redirects]]
   from = "/tickets/*"
-  to = "/tickets/show/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/guide/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
 
 # The Digistore24 storefront and products were retired with the account.
 [[redirects]]
