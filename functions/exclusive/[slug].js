@@ -49,7 +49,11 @@ export async function onRequestGet(context) {
   if (!Array.isArray(rec)) return context.next();
   if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}/exclusive/${slug}/`, 301);
 
-  const shellRes = await env.ASSETS.fetch(new URL('/data/exclusive/shell.html', url));
+  let shellRes = await env.ASSETS.fetch(new URL('/data/exclusive/shell.html', url));
+  if (shellRes.status >= 300 && shellRes.status < 400) {
+    const location = shellRes.headers.get('location');
+    if (location) shellRes = await env.ASSETS.fetch(new URL(location, url));
+  }
   if (!shellRes.ok) return context.next();
   const [title, desc, canonical, ld, body] = rec;
   const slots = { title, desc, canonical, ld, body };
